@@ -26,7 +26,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const CDN = "https://tparis7.github.io/Homepage-Concept-V2/";
 // Asset cache-buster: bump this whenever shots/ images/ press-logos/ change so
 // browsers refetch them. combined.js itself is busted by the loader's ?v=.
-const ASSET_VER = "20261107a";
+const ASSET_VER = "20261128a";
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 
 // ---- extract pieces --------------------------------------------------------
@@ -49,6 +49,12 @@ const contentStart = body.indexOf("<!-- ===== HERO ===== -->");
 const contentEnd = body.indexOf("<!-- ===== FOOTER");
 if (contentStart === -1 || contentEnd === -1) throw new Error("content markers not found");
 const contentHtml = body.slice(contentStart, contentEnd);
+// Page scripts that must also run in the bundle sit between these markers in
+// index.html's own <script> (the hero film lightbox, Nov 28 2026). They use ids
+// and data attributes only, because the build renames classes.
+const filmJsMatch = html.match(/\/\* @hero-film:start \*\/([\s\S]*?)\/\* @hero-film:end \*\//);
+if (!filmJsMatch) throw new Error("hero-film script markers not found");
+const filmJs = filmJsMatch[1].trim();
 
 // ---- collect + rename content class tokens ---------------------------------
 // Tokens come from class attributes in the CONTENT + nav/overlay/footer; only
@@ -275,6 +281,9 @@ const js = `/* hp2-combined.js v1.0.0 — pulseofp3.org homepage rebuild
       });
     });
   }
+
+  // Hero film lightbox, copied from index.html (@hero-film markers)
+  ${assertSafe("hero-film", filmJs)}
 
   /*
     Legacy-script guard for the footer (Sep 9 2026). p3footerfix 1.4.0 is still

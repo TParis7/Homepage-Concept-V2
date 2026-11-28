@@ -463,7 +463,7 @@ a { text-decoration: none; color: inherit; }
   line-height: 1.15; color: #fff; margin-bottom: 14px;
   letter-spacing: -0.01em;
 }
-.inst h2 .accent { color: var(--crimson); }
+.inst h2 .accent { color: var(--crimson); white-space: nowrap; } /* "Your outcomes." never splits (wrapped at 1280) */
 .inst p.lede { font-size: 15.5px; color: rgba(255,255,255,0.72); line-height: 1.65; margin-bottom: 22px; max-width: 470px; }
 .inst ul { list-style: none; display: flex; flex-direction: column; gap: 7px; text-align: left; margin-bottom: 28px; }
 .inst ul li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; }
@@ -555,12 +555,12 @@ a { text-decoration: none; color: inherit; }
 /* opens the Impact Film in a lightbox (Thomas, Nov 28 2026). Desktop only. */
 /* ===================================================================== */
 .film-btn {
-  position: absolute; z-index: 3; bottom: 36px; right: max(48px, calc((100% - 1320px) / 2 + 48px));
+  position: absolute; z-index: 3; bottom: 24px; right: 24px; /* the hero's own corner, not the container (Thomas, Nov 28 2026, round 2) */
   display: inline-flex; align-items: center; gap: 9px;
   padding: 7px 15px 7px 8px; border-radius: 100px; cursor: pointer;
   font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; font-size: 13px; font-weight: 500; line-height: 1;
-  color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
@@ -593,11 +593,12 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 991px) { .film-btn { display: none; } }
 
 /* ===================================================================== */
-/* FINAL CTA                                                              */
+/* FINAL CTA: same header, lede, sizes and spacing as the /download CTA  */
+/* (dl-page.js .dl-final-cta), standardised by Thomas, Nov 28 2026.       */
 /* ===================================================================== */
 .final-cta {
   background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 50%, var(--maroon-deep) 100%);
-  padding: 60px 48px; text-align: center; color: #fff; position: relative; overflow: hidden;
+  padding: 44px 48px; text-align: center; color: #fff; position: relative; overflow: hidden;
 }
 .final-cta::before {
   content: ''; position: absolute; inset: 0;
@@ -608,11 +609,11 @@ a { text-decoration: none; color: inherit; }
 .final-cta h2 {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: clamp(30px, 3.6vw, 46px); font-weight: 600;
-  line-height: 1.12; color: #fff; margin-bottom: 18px; letter-spacing: -0.02em;
+  line-height: 1.12; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em;
 }
 .final-cta h2 .highlight { color: var(--crimson); }
-.final-cta p.sub { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 540px; margin: 0 auto 34px; line-height: 1.6; }
-.store-badges { display: flex; gap: 14px; justify-content: center; align-items: center; margin-bottom: 30px; }
+.final-cta p.sub { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 540px; margin: 0 auto 24px; line-height: 1.6; }
+.store-badges { display: flex; gap: 14px; justify-content: center; align-items: center; margin-bottom: 20px; }
 .store-badges img { height: 48px; width: auto; display: block; }
 .store-badges a { transition: transform var(--transition); }
 .store-badges a:hover { transform: translateY(-2px); }
@@ -762,7 +763,7 @@ a { text-decoration: none; color: inherit; }
   .press-quote, .press-attr { display: none; }
   .gl-wrap { margin-top: 32px; }
 
-  .final-cta { padding: 48px 20px; }
+  .final-cta { padding: 36px 20px; }
   .final-cta h2 { font-size: clamp(25px, 6.8vw, 32px); }
   .final-cta p.sub { font-size: 13.5px; }
   .store-badges img { height: 42px; }
@@ -1020,7 +1021,7 @@ a { text-decoration: none; color: inherit; }
     <div class="fr" id="fr-match">
       <div class="fr-copy">
         <span class="feat-pill web"><span class="pill-ico" aria-hidden="true"></span>Mentorship</span>
-        <h3>Mentors who fit <span class="accent">your path.</span></h3>
+        <h3>Smart Match.<br>Mentors who fit <span class="accent">your path.</span></h3>
         <p class="lede">Smart Match pairs each student with a vetted professional in their field, based on the help they asked for.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Every mentor vetted</strong> and manually approved by P3</span></li>
@@ -1032,9 +1033,9 @@ a { text-decoration: none; color: inherit; }
         <div class="browser">
           <div class="browser-bar">
             <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">platform.pulseofp3.org/videos</div>
+            <div class="browser-url">platform.pulseofp3.org/resources</div>
           </div>
-          <img src="shots/videos-crop.webp" alt="Mentor Videos: real professionals answering career questions" loading="lazy">
+          <img src="shots/pathways-crop.webp" alt="Pathways: career fields to explore, from Technology to Healthcare" loading="lazy">
         </div>
         <div class="phone" style="--status:#8a8886">
           <div class="phone-frame">
@@ -1065,7 +1066,7 @@ a { text-decoration: none; color: inherit; }
             <div class="browser-dots"><span></span><span></span><span></span></div>
             <div class="browser-url">platform.pulseofp3.org/opportunities</div>
           </div>
-          <img src="shots/scholarships-crop.webp" alt="Opportunities filtered to scholarships, each with its deadline" loading="lazy">
+          <img src="shots/opportunities-recommended-crop.webp" alt="Opportunities with the student's Recommended picks at the top" loading="lazy">
         </div>
         <div class="phone" style="--status:#ced5d7">
           <div class="phone-frame">
@@ -1155,10 +1156,10 @@ a { text-decoration: none; color: inherit; }
   <div class="inst-inner">
     <div class="inst-copy">
       <span class="section-tag tag-light">For Institutions</span>
-      <h2>Your students. Your mentors. <span class="accent">Your pathways.</span></h2>
+      <h2>Your students. <span class="accent">Your outcomes.</span></h2>
       <p class="lede">P3 Enterprise brings your cohort onto P3 with one join link and reports what they do, refreshed every hour.</p>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Match students with your own mentors</strong> and follow each from request to mentorship</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Match students with your own mentors</strong> and track every match</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Build your own pathways</strong> alongside P3&rsquo;s industry pathways</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Outcomes students report</strong>, from a first program to a first full-time role</span></li>
       </ul>
@@ -1241,7 +1242,7 @@ a { text-decoration: none; color: inherit; }
 <section class="final-cta">
   <div class="final-cta-inner">
     <h2>Your next chapter starts <span class="highlight">here.</span></h2>
-    <p class="sub">Students find mentors. Professionals open doors. It all starts with the free P3 app.</p>
+    <p class="sub">Mentors, scholarships and jobs in one free app.</p>
     <div class="store-badges">
       <a href="https://apps.apple.com/us/app/p3-pulse-of-perseverance/id6478132244" target="_blank" rel="noopener">
         <img src="https://cdn.prod.website-files.com/69b02f65f0068e9fb16f09f7/69b02f65f0068e9fb16f0ddf_ios%20badge.svg" alt="Download on the App Store">

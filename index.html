@@ -471,6 +471,9 @@ a { text-decoration: none; color: inherit; }
 .inst ul li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; }
 .inst ul li svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 2.5px; color: var(--crimson); }
 .inst ul li strong { font-weight: 600; color: inherit; }
+/* Phones and small tablets: a shorter line per bullet, so each fits on one line (Thomas, Nov 29 2026) */
+.inst ul li .inst-short { display: none; }
+@media (max-width: 768px) { .inst ul li .inst-long { display: none; } .inst ul li .inst-short { display: inline; } }
 .btn-outline {
   display: inline-flex; align-items: center; gap: 9px;
   background: transparent; color: #fff;
@@ -1161,9 +1164,9 @@ a { text-decoration: none; color: inherit; }
       <h2>Your students. <span class="accent">Their outcomes.</span></h2>
       <p class="lede">Enterprise brings your cohort onto Pulse with one join link and reports what they do, refreshed every hour.</p>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Match students with your own mentors</strong> and track every match</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Build your own pathways</strong> alongside P3&rsquo;s industry pathways</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Outcomes students report</strong>, from a first program to a first full-time role</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="inst-long"><strong>Match students with your own mentors</strong> and track every match</span><span class="inst-short"><strong>Your own mentors</strong>, every match tracked</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="inst-long"><strong>Build your own pathways</strong> alongside P3&rsquo;s industry pathways</span><span class="inst-short"><strong>Your own pathways</strong> beside P3&rsquo;s</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="inst-long"><strong>Outcomes students report</strong>, from a first program to a first full-time role</span><span class="inst-short"><strong>Outcomes students report</strong>, to a first job</span></li>
       </ul>
       <a href="https://enterprise.pulseofp3.org/overview" class="btn-outline">
         Explore Enterprise

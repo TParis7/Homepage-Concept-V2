@@ -219,6 +219,36 @@
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 })();
+/* p3-phone v1 (Nov 29 2026). Source: Website Folder/site-chrome/phone.js, applied with rail.js, navwide.js and
+   seasonal-strip/strip.js by apply-rail.py (inside the p3-rail block of the nine public-page bundles).
+   Phones and small tablets: a page's pair of call-to-action buttons sits side by side instead of stacked
+   (Thomas, Nov 29 2026: "most pages ... except for the home page"). Each pair is named by its page's own row
+   class, so the homepage (not listed) keeps its stacked buttons. The rules carry !important because the pages
+   stack these rows with their own, sometimes id-scoped, rules; nothing outside these rows is touched.
+   Labels never wrap: the buttons share the row equally while their labels fit, and a longer label takes the
+   room it needs. */
+(function () {
+  if (window.__p3Phone) return;
+  window.__p3Phone = 1;
+  var ROWS = [
+    '.fm-hero-buttons',          // /for-students, /for-mentors: hero
+    '#ab-root .ab-hero-buttons', // /about: hero
+    '#ab-root .cta-buttons',     // /about: closing call to action
+    '.sch-hero-buttons',         // /scholarships: hero
+    '.wa-hero-cta-row',          // /platform: hero
+    '#dn-root .dn-hero-actions'  // /donate: hero
+  ];
+  var row = ROWS.map(function (r) { return 'html body ' + r; }).join(', ');
+  var btn = ROWS.map(function (r) { return 'html body ' + r + ' > a, html body ' + r + ' > button'; }).join(', ');
+  var css = '@media (max-width: 768px) {' +
+    row + ' { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: stretch !important; justify-content: center !important; gap: 10px !important; width: 100% !important; max-width: 440px !important; margin-left: auto !important; margin-right: auto !important; }' +
+    btn + ' { flex: 1 1 0 !important; min-width: max-content !important; width: auto !important; margin: 0 !important; padding-left: 14px !important; padding-right: 14px !important; font-size: clamp(12.5px, 3.6vw, 14px) !important; white-space: nowrap !important; justify-content: center !important; text-align: center !important; }' +
+    '}';
+  var st = document.createElement('style');
+  st.id = 'p3-phone';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+})();
 /* p3-season v1 (Nov 29 2026). Source: Website Folder/site-chrome/seasonal-strip/strip.js, applied with rail.js
    and navwide.js by ../apply-rail.py (inside the p3-rail block of the nine public-page bundles).
    A seasonal band above the page: a string of holiday lights, a snowy ridge with the summit flag, evergreens

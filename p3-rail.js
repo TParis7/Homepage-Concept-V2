@@ -249,21 +249,22 @@
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 })();
-/* p3-season v1 (Nov 29 2026). Source: Website Folder/site-chrome/seasonal-strip/strip.js, applied with rail.js
+/* p3-season v3 (Nov 29 2026). Source: Website Folder/site-chrome/seasonal-strip/strip.js, applied with rail.js
    and navwide.js by ../apply-rail.py (inside the p3-rail block of the nine public-page bundles).
-   A seasonal band above the page: a string of holiday lights, a snowy ridge with the summit flag, evergreens
-   and a decorated tree, one line of copy with a link. It bleeds into the page: snow and icicles hang off its
+   A seasonal band above the page: at both ends, small ridges and Christmas trees that shrink toward the middle,
+   and holiday lights that climb off the top edge before the message, so the middle holds only the words, one line of copy with a link. It bleeds into the page: snow and icicles hang off its
    left and right ends, and flakes fall from it over the top of the page and fade out. Snow and lights are
    still for visitors who turn motion off. The fixed .p3-nav rides just below it and returns to the top once
-   the strip has scrolled away. The X dismisses it for the browser session.
+   the strip has scrolled away. The X hides it for the rest of the browser tab (reloads included); a new tab
+   shows it again (Thomas, Nov 29: keep it that way).
    Shows by Chicago date (PLAN at the bottom): Giving Tuesday through Dec 1, holidays Dec 2 to Dec 31, then
    nothing. ?p3season=gt|holiday|mentor|off forces a phase for checking.
    P3Season.mount({ look, phase, force }) draws it on demand (the mock-up scripts use this). */
 (function () {
   if (window.P3Season) return;
   var MSG = {
-    gt: { k: "This Giving Tuesday,", t: "give a student the next step.", cta: "Give today", href: "https://www.pulseofp3.org/donate", m: ["Giving Tuesday:", "give a student the next step"] },
-    holiday: { k: "Happy holidays from P3.", t: "Give a student the next step before the year ends.", cta: "Give by Dec 31", href: "https://www.pulseofp3.org/donate", m: ["Happy holidays from P3.", "Give by Dec 31"] },
+    gt: { k: "This Giving Tuesday,", t: "unlock opportunity for a young visionary.", cta: "Give today", href: "https://www.pulseofp3.org/donate", m: ["Giving Tuesday:", "unlock opportunity"] },
+    holiday: { k: "Happy holidays from P3.", t: "Unlock opportunity for a young visionary.", cta: "Give by Dec 31", href: "https://www.pulseofp3.org/donate", m: ["Happy holidays from P3.", "Give by Dec 31"] },
     mentor: { k: "January is National Mentoring Month.", t: "Share what you know with a student.", cta: "Become a mentor", href: "https://www.pulseofp3.org/for-mentors", m: ["National Mentoring Month:", "become a mentor"] }
   };
   var LOOK = {
@@ -272,37 +273,85 @@
   };
   function rng(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
-  function ridge(L, flip) {
-    return '<svg class="p3s-ridge' + (flip ? " p3s-l" : " p3s-r") + '" viewBox="0 0 420 44" width="420" height="44" aria-hidden="true">' +
-      '<path d="M0,44 L0,35 L28,27 L52,33 L84,20 L110,29 L140,23 L172,31 L204,16 L236,27 L268,21 L300,29 L336,15 L368,25 L400,18 L420,23 L420,44 Z" fill="' + L.far + '"/>' +
-      '<path d="M204,16 L212,20 L208,19.500 L205,23 L201,19 Z M336,15 L345,20 L340,19.500 L337,23.500 L333,19 Z M84,20 L91,24 L87,23.500 L84,27 L80,23 Z" fill="' + L.snow + '" opacity=".85"/>' +
-      '<path d="M40,44 L78,31 L96,35 L130,22 L150,29 L186,12 L214,26 L240,20 L276,31 L310,13 L346,27 L380,16 L420,29 L420,44 Z" fill="' + L.near + '"/>' +
-      '<path d="M186,12 L214,26 L224,44 L196,44 L192,26 Z M310,13 L346,27 L356,44 L322,44 L317,28 Z M130,22 L150,29 L158,44 L138,44 L135,32 Z M380,16 L420,29 L420,44 L392,44 L386,28 Z" fill="' + L.nearS + '"/>' +
-      '<path d="M310,13 L323,18.100 L318.500,18.600 L315,24 L311,19 L306,23.500 L303,18.800 L298,19.400 Z M186,12 L197,17.500 L193,17 L190,21.500 L186,16.500 L182,20 L179,16 Z M130,22 L138,25 L134,25 L131,28.500 L127,25 Z M380,16 L390,19.500 L386,19.500 L383,23 L379,19.500 L375,20.500 Z" fill="' + L.snow + '"/>' +
-      (flip ? "" : '<path d="M310,13 L310,6" stroke="#4A1020" stroke-width="1.4" stroke-linecap="round"/><path d="M310,6 Q313.200,4.800 315.200,6.600 Q317.200,8.400 319.600,7.400 L318.800,10.400 Q316.800,11.200 314.800,9.800 Q312.800,8.400 310,10.200 Z" fill="#F5C56B" stroke="#4A1020" stroke-width=".7" stroke-linejoin="round"/>') +
-      // evergreens along the foot of the ridge, snow on their tips
-      '<path d="M2,44 L8,30 L14,44 Z M27,44 L32,33 L37,44 Z M84,44 L89,34 L94,44 Z M228,44 L233,35 L238,44 Z M262,44 L268,31 L274,44 Z M398,44 L405,27 L412,44 Z" fill="' + L.pine2 + '"/>' +
-      '<path d="M14,44 L20,28 L26,44 Z M60,44 L64,35 L68,44 Z M96,44 L102,30 L108,44 Z M244,44 L249,33 L254,44 Z M276,44 L281,35 L286,44 Z M362,44 L367,33 L372,44 Z" fill="' + L.pine + '"/>' +
-      '<path d="M20,28 L22.300,34 L20.600,33.200 L19.400,35 L17.900,33.600 Z M405,27 L407.600,33.800 L405.700,32.800 L404.300,34.800 L402.600,33.200 Z M102,30 L104.300,35.400 L102.600,34.700 L101.400,36.400 L99.900,35 Z M268,31 L270.300,36.400 L268.600,35.700 L267.400,37.400 L265.900,36 Z M8,30 L10.300,35.400 L8.600,34.700 L7.400,36.400 L5.900,35 Z" fill="' + L.snow + '"/>' +
-      // the dressed tree: three tiers, a string of bulbs, a star
-      (flip ? "" : '<g transform="translate(118,4.400) scale(.9)"><path d="M48,44 L48,40 L39,40 L45.500,32 L41,32 L46.500,24.500 L43.500,24.500 L50,14 L56.500,24.500 L53.500,24.500 L59,32 L54.500,32 L61,40 L52,40 L52,44 Z" fill="' + L.pine + '"/>' +
+  // Ridges at BOTH ends, like the icicles: tallest at the edge, shrinking to nothing `reach` px in, so the middle
+  // stays clear for the message (Thomas, Nov 29: "natural ridges on both ends, and keep the Christmas trees").
+  // Two ranges (far, near), the near one with its shaded side and snow on the taller peaks; a decorated tree
+  // and a few pines on each side. Drawn for the strip's width; `reach` comes from the room beside the message.
+  function ridges(W, reach, L) {
+    if (reach < 60) return "";
+    var r = rng(31), out = "", defs = "";
+    function hAt(d, k) { return k * Math.pow(Math.max(0, 1 - d / reach), 1.15); }
+    function sky(k, s0, s1, off) {
+      var pts = [[-12, hAt(0, k) * 0.9, false]], d = off, peak = true;
+      while (d < reach) { pts.push([d, hAt(d, k) * (peak ? 0.86 + r() * 0.22 : 0.42 + r() * 0.18), peak]); d += s0 + r() * (s1 - s0); peak = !peak; }
+      pts.push([reach + 12, 0, false]);
+      return pts;
+    }
+    function pine(x, h, col) {
+      var w = h * 0.56, f = function (n) { return n.toFixed(1); };
+      return '<path d="M' + f(x - w / 2) + ',44 L' + f(x) + ',' + f(44 - h * 0.66) + ' L' + f(x + w / 2) + ',44 Z M' + f(x - w * 0.36) + ',' + f(44 - h * 0.4) + ' L' + f(x) + ',' + f(44 - h) + ' L' + f(x + w * 0.36) + ',' + f(44 - h * 0.4) + ' Z" fill="' + col + '"/>' +
+        '<path d="M' + f(x) + ',' + f(44 - h) + ' L' + f(x + w * 0.17) + ',' + f(44 - h * 0.76) + ' L' + f(x + w * 0.05) + ',' + f(44 - h * 0.8) + ' L' + f(x - w * 0.04) + ',' + f(44 - h * 0.72) + ' L' + f(x - w * 0.17) + ',' + f(44 - h * 0.78) + ' Z" fill="' + L.snow + '"/>';
+    }
+    function dressed(x) {
+      return '<g transform="translate(' + (x - 45).toFixed(1) + ',4.400) scale(.9)"><path d="M48,44 L48,40 L39,40 L45.500,32 L41,32 L46.500,24.500 L43.500,24.500 L50,14 L56.500,24.500 L53.500,24.500 L59,32 L54.500,32 L61,40 L52,40 L52,44 Z" fill="' + L.pine + '"/>' +
         '<path d="M50,14 L53,19 L51,18.300 L50,20 L48.600,18.600 L47,19.200 Z" fill="' + L.snow + '"/>' +
         '<path d="M44.500,27 Q50,31 56,26.500 M42.500,35 Q50,39.500 58.500,34" fill="none" stroke="#F5C56B" stroke-width=".7" opacity=".8"/>' +
-        '<circle cx="46" cy="28.300" r="1.3" fill="#FF4F45"/><circle cx="50.500" cy="29.200" r="1.3" fill="#fff"/><circle cx="54.500" cy="27.600" r="1.3" fill="#FFE08A"/><circle cx="44.500" cy="36.300" r="1.3" fill="#FFE08A"/><circle cx="49" cy="37.600" r="1.3" fill="#4FD08A"/><circle cx="53.500" cy="37.200" r="1.3" fill="#FF4F45"/><circle cx="57" cy="35.400" r="1.3" fill="#fff"/>' +
-        '<circle cx="50" cy="12.500" r="6" fill="#FFE08A" opacity=".22"/><path d="M50,8.500 L51.100,11.200 L54,11.400 L51.800,13.300 L52.500,16.100 L50,14.600 L47.500,16.100 L48.200,13.300 L46,11.400 L48.900,11.200 Z" fill="#F5C56B"/></g>') +
-      "</svg>";
+        '<circle cx="46" cy="28.300" r="1.300" fill="#FF4F45"/><circle cx="50.500" cy="29.200" r="1.300" fill="#fff"/><circle cx="54.500" cy="27.600" r="1.300" fill="#FFE08A"/><circle cx="44.500" cy="36.300" r="1.300" fill="#FFE08A"/><circle cx="49" cy="37.600" r="1.300" fill="#4FD08A"/><circle cx="53.500" cy="37.200" r="1.300" fill="#FF4F45"/><circle cx="57" cy="35.400" r="1.300" fill="#fff"/>' +
+        '<circle cx="50" cy="12.500" r="6" fill="#FFE08A" opacity=".22"/><path d="M50,8.500 L51.100,11.200 L54,11.400 L51.800,13.300 L52.500,16.100 L50,14.600 L47.500,16.100 L48.200,13.300 L46,11.400 L48.900,11.200 Z" fill="#F5C56B"/></g>';
+    }
+    // trees per side, as [distance from the edge, height] ("x" = the decorated tree, placed between two bulbs where
+    // the lights have climbed above its star). The right side keeps 10-40px from the edge clear: the close button.
+    var TREES = { "1": [[8, 20], [24, 14], [52, 12], [110, "x"], [140, 9], [164, 7]], "-1": [[5, 13], [48, 14], [64, 11], [110, "x"], [140, 9], [166, 7]] };
+    [1, -1].forEach(function (sg) {
+      var X = function (d) { return sg > 0 ? d : W - d; }, f = function (n) { return n.toFixed(1); };
+      var shape = function (pts) { return "M" + f(X(-12)) + ",44 " + pts.map(function (p) { return "L" + f(X(p[0])) + "," + f(44 - p[1]); }).join(" ") + " Z"; };
+      var far = sky(30, 26, 40, 14), near = sky(24, 20, 32, 4), id = "p3s-n" + (sg > 0 ? "l" : "r"), idf = id + "f";
+      defs += '<clipPath id="' + id + '"><path d="' + shape(near) + '"/></clipPath><clipPath id="' + idf + '"><path d="' + shape(far) + '"/></clipPath>';
+      var cap = function (P, h, k) { var c = 3 + h * 0.2 * k, w = 2.5 + h * 0.22 * k; return "M" + f(P[0]) + "," + f(P[1] - 0.5) + " L" + f(P[0] + w) + "," + f(P[1] + c * 0.85) + " L" + f(P[0] + w * 0.45) + "," + f(P[1] + c * 0.6) + " L" + f(P[0] + w * 0.1) + "," + f(P[1] + c) + " L" + f(P[0] - w * 0.35) + "," + f(P[1] + c * 0.55) + " L" + f(P[0] - w * 0.8) + "," + f(P[1] + c * 0.85) + " Z "; };
+      var fc = "";
+      far.forEach(function (p) { if (p[2] && p[1] >= 18) fc += cap([X(p[0]), 44 - p[1]], p[1], 0.9); });
+      out += '<path d="' + shape(far) + '" fill="' + L.far + '"/><path d="' + fc + '" fill="' + L.snow + '" opacity=".8" clip-path="url(#' + idf + ')"/>';
+      var sh = "", sn = "";
+      near.forEach(function (p, i) {
+        if (!p[2]) return;
+        var q = near[i + (sg > 0 ? 1 : -1)]; if (!q) return;          // the neighbour on the right: the side away from the sun
+        var P = [X(p[0]), 44 - p[1]], Q = [X(q[0]), 44 - q[1]];
+        sh += "M" + f(P[0]) + "," + f(P[1]) + " L" + f(Q[0]) + "," + f(Q[1]) + " L" + f(Q[0]) + ",44 L" + f(P[0] + (Q[0] - P[0]) * 0.3) + ",44 Z ";
+        if (p[1] >= 13) sn += cap(P, p[1], 1);
+      });
+      out += '<path d="' + shape(near) + '" fill="' + L.near + '"/><g clip-path="url(#' + id + ')"><path d="' + sh + '" fill="' + L.nearS + '"/><path d="' + sn + '" fill="' + L.snow + '"/></g>';
+      TREES[String(sg)].forEach(function (t, i) {
+        if (t[0] > reach - 14) return;
+        out += t[1] === "x" ? dressed(X(t[0])) : pine(X(t[0]), t[1] * (0.75 + 0.25 * (1 - t[0] / reach)), i % 2 ? L.pine2 : L.pine);
+      });
+    });
+    return "<defs>" + defs + "</defs>" + out;
   }
 
-  // a string of lights along the top edge: one scalloped wire, a bulb at the foot of each scallop.
-  // Drawn for the strip's width (real elements, not a pattern) so each bulb can glow on its own.
-  function garland(W) {
-    var C = ["#FF4F45", "#FFE08A", "#4FD08A", "#ffffff"], n = Math.ceil(W / 52), d = "M0,0.500", b = "";
-    for (var i = 0; i < n; i++) {
-      var x = 26 + i * 52, c = C[i % 4];
-      d += " Q" + x + ",7 " + (x + 26) + ",0.500";
-      b += '<g class="p3s-b' + (i % 4) + '"><circle class="p3s-halo" cx="' + x + '" cy="7" r="6" fill="' + c + '"/><rect x="' + (x - 1) + '" y="3.600" width="2" height="1.800" fill="#c9b27a"/><circle class="p3s-core" cx="' + x + '" cy="7.200" r="2.500" fill="' + c + '"/></g>';
-    }
-    return '<path d="' + d + '" fill="none" stroke="#c9b27a" stroke-opacity=".6" stroke-width="1"/>' + b;
+  // The lights start low at both ends and climb off the top edge before they reach the message, so the middle stays
+  // clear (Thomas, Nov 29: "keep the focus of the middle CTA on Giving Tuesday and the link"). One wire per side,
+  // a bulb hanging from it every `gap` px; each bulb glows on its own (classes p3s-b0..3).
+  function lights(W, reach, gap, k) {
+    if (reach < 40) return "";
+    var C = ["#FF4F45", "#FFE08A", "#4FD08A", "#ffffff"], out = "", wire = "", n = 0, f = function (v) { return v.toFixed(1); };
+    // low at the ends, climbing faster as they near the middle; gone ~85% of the way in on desktop (k 1.8), sooner
+    // on phones (k 1). Thomas, Nov 29: "go a bit further toward the middle before tapering off on desktop".
+    var yAt = function (d) { return 12 - 21 * Math.pow(Math.max(0, d) / reach, k); };
+    [1, -1].forEach(function (sg) {
+      var X = function (d) { return sg > 0 ? d : W - d; }, ds = [], d = 16;
+      while (yAt(d) > -5) { ds.push(d); d += gap; }
+      var prev = -8, path = "M" + f(X(prev)) + "," + f(yAt(prev) - 3.6);
+      ds.concat([d]).forEach(function (pd) {
+        path += " Q" + f(X((prev + pd) / 2)) + "," + f((yAt(prev) + yAt(pd)) / 2 + 2) + " " + f(X(pd)) + "," + f(yAt(pd) - 3.6); prev = pd;
+      });
+      wire += '<path d="' + path + '" fill="none" stroke="#c9b27a" stroke-opacity=".6" stroke-width="1"/>';
+      ds.forEach(function (pd) {
+        var x = X(pd), y = yAt(pd), c = C[n % 4];
+        out += '<g class="p3s-b' + (n % 4) + '"><circle class="p3s-halo" cx="' + f(x) + '" cy="' + f(y + 3.6) + '" r="6" fill="' + c + '"/><rect x="' + f(x - 1) + '" y="' + f(y) + '" width="2" height="1.800" fill="#c9b27a"/><circle class="p3s-core" cx="' + f(x) + '" cy="' + f(y + 3.6) + '" r="2.500" fill="' + c + '"/></g>';
+        n++;
+      });
+    });
+    return wire + out;
   }
 
   // the snow that hangs off the strip's bottom edge: on the left and right only, thinning to nothing toward
@@ -350,7 +399,7 @@
     try { if (!cfg.force && sessionStorage.getItem("p3-season-off") === (cfg.phase || "gt")) return; } catch (e) {}
     var L = LOOK[cfg.look] || LOOK.night, M = MSG[cfg.phase] || MSG.gt, r = rng(77), dots = "", href = M.href;
     if (/^\/donate\/?$/.test(location.pathname) && /\/donate$/.test(href) && document.getElementById("dn-give-now")) href = "#dn-give-now";
-    for (var i = 0; i < 46; i++) { var big = r() < 0.22; var fx = r() * 60; if (fx > 30) fx += 40; dots += '<circle cx="' + fx.toFixed(2) + '%" cy="' + (14 + r() * 28).toFixed(1) + '" r="' + (big ? 1.6 + r() * 0.8 : 0.7 + r() * 0.7).toFixed(1) + '" opacity="' + (0.35 + r() * 0.55).toFixed(2) + '"/>'; }
+    for (var i = 0; i < 24; i++) { var big = r() < 0.15; var fx = r() * 60; if (fx > 30) fx += 40; dots += '<circle cx="' + fx.toFixed(2) + '%" cy="' + (14 + r() * 28).toFixed(1) + '" r="' + (big ? 1.6 + r() * 0.8 : 0.7 + r() * 0.7).toFixed(1) + '" opacity="' + (0.35 + r() * 0.55).toFixed(2) + '"/>'; }
     var css = document.createElement("style"); css.id = "p3-season-css";
     css.textContent = [
       /* z 999: over the page, under the nav (1000), so the falling snow never covers a nav link */
@@ -362,8 +411,7 @@
       '#p3-season .p3s-in{position:absolute;inset:0;overflow:hidden;pointer-events:none}',
       '#p3-season .p3s-garland{position:absolute;top:0;left:0;display:block}',
       '#p3-season .p3s-flakes{position:absolute;inset:0;width:100%;height:100%;fill:' + L.flake + '}',
-      '#p3-season .p3s-ridge{position:absolute;bottom:0;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}',
-      '#p3-season .p3s-r{right:44px}', '#p3-season .p3s-l{left:-60px;transform:scaleX(-1);opacity:.75}',
+      '#p3-season .p3s-ridges{position:absolute;left:0;bottom:0;display:block}',
       '#p3-season .p3s-lip{position:absolute;left:0;bottom:-33px;display:block;pointer-events:none}',
       /* the lights glow softly in turn, one colour after the next */
       '#p3-season .p3s-halo{opacity:.16;animation:p3s-glow 4s ease-in-out infinite}',
@@ -384,16 +432,13 @@
       '#p3-season a.p3s-m b{font-weight:700;color:' + L.cta + ';margin-left:5px}',
       '#p3-season .p3s-x{position:absolute;right:10px;top:50%;margin-top:-10px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}',
       '#p3-season .p3s-x svg{display:block;stroke:' + L.x + '}',
-      '@media (max-width:1320px){#p3-season .p3s-l{display:none}}',
-      '@media (max-width:1180px){#p3-season .p3s-r{transform:scale(.72);transform-origin:right bottom}}',
-      '@media (max-width:940px){#p3-season .p3s-ridge{display:none}}',
       /* phone: one short centred line, the whole line is the link */
       '@media (max-width:760px){#p3-season{padding:17px 36px 9px;min-height:46px;--h:170px}#p3-season p.p3s-d{display:none}#p3-season a.p3s-m{display:block;font-size:clamp(11.5px,3.35vw,13.5px)}#p3-season .p3s-flakes{opacity:.4}#p3-season .p3s-x{right:4px}#p3-season .p3s-fall i:nth-child(2n){display:none}}',
       '@media (max-width:340px){#p3-season{padding-left:8px;padding-right:32px}}'
     ].join("\n");
     document.head.appendChild(css);
     var el = document.createElement("div"); el.id = "p3-season"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Seasonal message");
-    el.innerHTML = '<div class="p3s-in"><svg class="p3s-flakes" aria-hidden="true">' + dots + "</svg>" + ridge(L, true) + ridge(L, false) + '<svg class="p3s-garland" width="100%" height="14" aria-hidden="true"></svg></div><svg class="p3s-lip" width="100%" height="36" aria-hidden="true"></svg>' + fall() +
+    el.innerHTML = '<div class="p3s-in"><svg class="p3s-flakes" aria-hidden="true">' + dots + "</svg>" + '<svg class="p3s-ridges" width="100%" height="44" aria-hidden="true"></svg><svg class="p3s-garland" width="100%" height="24" aria-hidden="true"></svg></div><svg class="p3s-lip" width="100%" height="36" aria-hidden="true"></svg>' + fall() +
       '<p class="p3s-msg p3s-d"><span class="p3s-k">' + M.k + "</span> " + M.t + ' <a class="p3s-cta" href="' + href + '">' + M.cta + " →</a></p>" +
       '<a class="p3s-msg p3s-m" href="' + href + '"><span class="p3s-k">' + M.m[0] + "</span> " + M.m[1] + "<b>→</b></a>" +
       '<button class="p3s-x" type="button" aria-label="Dismiss"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M2,2 L10,10 M10,2 L2,10"/></svg></button>';
@@ -402,8 +447,17 @@
       var top = (document.getElementById("p3-season") ? Math.max(0, el.offsetHeight - window.scrollY) : 0) + "px";
       [].forEach.call(document.querySelectorAll(".p3-nav"), function (n) { if (n.style.top !== top && getComputedStyle(n).position === "fixed") n.style.top = top; });
     }
-    var drawn = 0;
-    function art() { var W = el.offsetWidth; if (!W || W === drawn) return; drawn = W; el.querySelector(".p3s-garland").innerHTML = garland(W); el.querySelector(".p3s-lip").innerHTML = lip(W); }
+    // ridges and lights are sized from the room beside the message, so they never reach it; redrawn when either changes
+    var drawn = "";
+    function art() {
+      var W = el.offsetWidth, m = [].filter.call(el.querySelectorAll(".p3s-msg"), function (x) { return x.offsetWidth; })[0];
+      if (!W || !m) return;
+      var key = W + "x" + m.offsetWidth; if (key === drawn) return; drawn = key;
+      var free = (W - m.offsetWidth) / 2, phone = W < 760;
+      el.querySelector(".p3s-ridges").innerHTML = ridges(W, Math.min(360, free - 40), L);
+      el.querySelector(".p3s-garland").innerHTML = phone ? lights(W, W * 0.27, 30, 1) : lights(W, Math.min(480, free - 12), 38, 1.8);
+      el.querySelector(".p3s-lip").innerHTML = lip(W);
+    }
     art(); place(); window.addEventListener("scroll", place, { passive: true }); window.addEventListener("resize", function () { art(); place(); });
     window.addEventListener("load", function () { art(); place(); }); [300, 1200, 3000].forEach(function (t) { setTimeout(place, t); });
     el.querySelector(".p3s-x").addEventListener("click", function () { el.parentNode.removeChild(el); place(); try { sessionStorage.setItem("p3-season-off", cfg.phase || "gt"); } catch (e) {} });

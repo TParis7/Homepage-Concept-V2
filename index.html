@@ -251,6 +251,7 @@ a { text-decoration: none; color: inherit; }
 .feat-pill.ai { background: rgba(106,79,176,0.1); color: var(--ai-purple); }
 .feat-pill.maroon { background: rgba(74,16,32,0.08); color: var(--maroon); }
 .feat-pill.gold { background: rgba(204,133,32,0.12); color: #9A5F10; }
+.feat-pill.purple { background: rgba(106,79,176,0.1); color: var(--ai-purple); }
 /* the Mentorship emblem is a white PNG; the pill paints it in its own colour through a mask */
 .pill-ico { width: 13px; height: 13px; display: inline-block; background: currentColor; -webkit-mask: url("images/mentorship-icon.png") center / contain no-repeat; mask: url("images/mentorship-icon.png") center / contain no-repeat; }
 
@@ -341,8 +342,9 @@ a { text-decoration: none; color: inherit; }
    mentorship emblem, Milestones maroon, Opportunities the briefcase on gold. */
 .fi-mentor { background: linear-gradient(135deg, #E25454, #C42F34); box-shadow: 0 6px 16px rgba(217,58,58,0.28); }
 .fi-tile .fi-png { width: 42px; height: 42px; display: block; }
-.fi-opp   { background: linear-gradient(135deg, #EDB24C, #CC8520); box-shadow: 0 6px 16px rgba(204,133,32,0.30); }
-.fi-opp svg { width: 34px; height: 34px; }
+/* Opportunities purple, matching the app's "Recommended" picks (Thomas, Nov 28 2026) */
+.fi-opp   { background: linear-gradient(135deg, #9D8CEE, #7B66DC); box-shadow: 0 6px 16px rgba(140,123,230,0.32); }
+.fi-opp svg { width: 40px; height: 40px; }
 .fi-mile  { background: linear-gradient(135deg, #6B1624, #42101C); box-shadow: 0 6px 16px rgba(74,16,32,0.35); }
 .fr {
   display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center;
@@ -717,7 +719,7 @@ a { text-decoration: none; color: inherit; }
   .fi { font-size: 11.5px; gap: 8px; }
   .fi-tile { width: 54px; height: 54px; border-radius: 13px; }
   .fi-tile svg { width: 34px; height: 34px; }
-  .fi-opp svg { width: 29px; height: 29px; }
+  .fi-opp svg { width: 34px; height: 34px; }
   .fi-tile .fi-png { width: 36px; height: 36px; }
 
   .fr { padding: 32px 0; }
@@ -1005,9 +1007,7 @@ a { text-decoration: none; color: inherit; }
           Mentorship
         </a>
         <a href="#fr-opps" class="fi">
-          <span class="fi-tile fi-opp">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.4 3.4h5.2A2.6 2.6 0 0 1 17.2 6v1h2A2.8 2.8 0 0 1 22 9.8v7.4a2.8 2.8 0 0 1-2.8 2.8H4.8A2.8 2.8 0 0 1 2 17.2V9.8A2.8 2.8 0 0 1 4.8 7h2V6A2.6 2.6 0 0 1 9.4 3.4Zm.2 3.6h4.8v-.9a.6.6 0 0 0-.6-.6H10.2a.6.6 0 0 0-.6.6Z"/></svg>
-          </span>
+          <span class="fi-tile fi-opp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="opp-fi"><rect width="24" height="24" fill="#fff"/><path d="M2.6 15.6 12 17.6 21.4 15.6" fill="none" stroke="#000" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="10.75" y="16.2" width="2.5" height="2.9" rx="0.7" fill="#000"/></mask></defs><path d="M4.60 3.30 L5.42 5.07 L7.36 5.30 L5.92 6.63 L6.30 8.55 L4.60 7.59 L2.90 8.55 L3.28 6.63 L1.84 5.30 L3.78 5.07ZM12.00 0.80 L12.93 2.82 L15.14 3.08 L13.51 4.59 L13.94 6.77 L12.00 5.68 L10.06 6.77 L10.49 4.59 L8.86 3.08 L11.07 2.82ZM19.40 3.30 L20.22 5.07 L22.16 5.30 L20.72 6.63 L21.10 8.55 L19.40 7.59 L17.70 8.55 L18.08 6.63 L16.64 5.30 L18.58 5.07Z" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/><path d="M9.3 11.6V10.4a1.4 1.4 0 0 1 1.4-1.4h2.6a1.4 1.4 0 0 1 1.4 1.4v1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.6" y="11.4" width="18.8" height="10.6" rx="2.4" mask="url(#opp-fi)"/></svg></span>
           Opportunities
         </a>
         <a href="#fr-milestones" class="fi">
@@ -1023,7 +1023,7 @@ a { text-decoration: none; color: inherit; }
     <div class="fr" id="fr-match">
       <div class="fr-copy">
         <span class="feat-pill web"><span class="pill-ico" aria-hidden="true"></span>Mentorship</span>
-        <h3>Smart Match. Mentors who <span class="accent">fit.</span></h3>
+        <h3>Smart Match. Mentors <span class="accent">for you.</span></h3>
         <p class="lede">Smart Match pairs each student with a vetted professional in their field, based on the help they asked for.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Every mentor vetted</strong> and manually approved by P3</span></li>
@@ -1050,8 +1050,8 @@ a { text-decoration: none; color: inherit; }
     <!-- 2. Opportunities -->
     <div class="fr flip" id="fr-opps">
       <div class="fr-copy">
-        <span class="feat-pill gold">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.4 3.4h5.2A2.6 2.6 0 0 1 17.2 6v1h2A2.8 2.8 0 0 1 22 9.8v7.4a2.8 2.8 0 0 1-2.8 2.8H4.8A2.8 2.8 0 0 1 2 17.2V9.8A2.8 2.8 0 0 1 4.8 7h2V6A2.6 2.6 0 0 1 9.4 3.4Zm.2 3.6h4.8v-.9a.6.6 0 0 0-.6-.6H10.2a.6.6 0 0 0-.6.6Z"/></svg>
+        <span class="feat-pill purple">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="opp-pill"><rect width="24" height="24" fill="#fff"/><path d="M2.6 15.6 12 17.6 21.4 15.6" fill="none" stroke="#000" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="10.75" y="16.2" width="2.5" height="2.9" rx="0.7" fill="#000"/></mask></defs><path d="M4.60 3.30 L5.42 5.07 L7.36 5.30 L5.92 6.63 L6.30 8.55 L4.60 7.59 L2.90 8.55 L3.28 6.63 L1.84 5.30 L3.78 5.07ZM12.00 0.80 L12.93 2.82 L15.14 3.08 L13.51 4.59 L13.94 6.77 L12.00 5.68 L10.06 6.77 L10.49 4.59 L8.86 3.08 L11.07 2.82ZM19.40 3.30 L20.22 5.07 L22.16 5.30 L20.72 6.63 L21.10 8.55 L19.40 7.59 L17.70 8.55 L18.08 6.63 L16.64 5.30 L18.58 5.07Z" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/><path d="M9.3 11.6V10.4a1.4 1.4 0 0 1 1.4-1.4h2.6a1.4 1.4 0 0 1 1.4 1.4v1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.6" y="11.4" width="18.8" height="10.6" rx="2.4" mask="url(#opp-pill)"/></svg>
           Opportunities
         </span>
         <h3>Scholarships. Internships. <span class="accent">Jobs.</span></h3>
@@ -1143,7 +1143,7 @@ a { text-decoration: none; color: inherit; }
         <div class="ac-vis"><img src="images/demos-admin.jpg" alt="A partner institution administrator" loading="lazy" style="object-position: 50% 30%;"></div>
         <div class="ac-body">
           <h3>Institutions</h3>
-          <p>Match students with your own mentors and follow the outcomes they report, on a dashboard refreshed every hour.</p>
+          <p>Run your mentorship program on Pulse and see the difference it makes for your students.</p>
           <span class="ac-link">For Institutions
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </span>
@@ -1159,14 +1159,14 @@ a { text-decoration: none; color: inherit; }
     <div class="inst-copy">
       <span class="section-tag tag-light">For Institutions</span>
       <h2>Your students. <span class="accent">Your outcomes.</span></h2>
-      <p class="lede">P3 Enterprise brings your cohort onto P3 with one join link and reports what they do, refreshed every hour.</p>
+      <p class="lede">Enterprise brings your cohort onto Pulse with one join link and reports what they do, refreshed every hour.</p>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Match students with your own mentors</strong> and track every match</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Build your own pathways</strong> alongside P3&rsquo;s industry pathways</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Outcomes students report</strong>, from a first program to a first full-time role</span></li>
       </ul>
       <a href="https://enterprise.pulseofp3.org/overview" class="btn-outline">
-        Explore P3 Enterprise
+        Explore Enterprise
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
@@ -1277,7 +1277,7 @@ a { text-decoration: none; color: inherit; }
       <h4 class="p3-footer-col-title">About</h4>
       <a href="https://pulseofp3.org/about/about" class="p3-footer-link">Our Story</a>
       <a href="https://pulseofp3.org/about/about#team" class="p3-footer-link">Team</a>
-      <a href="https://drive.google.com/file/d/1IrFocCsboO6mLZsG3GAlHjmKv_V7a9Sn/view?usp=drive_link" class="p3-footer-link">Annual Report</a>
+      <a href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" class="p3-footer-link" target="_blank" rel="noopener">Annual Report</a>
       <a href="/about/about#press" class="p3-footer-link">Press</a>
     </div>
     <div class="p3-footer-col">

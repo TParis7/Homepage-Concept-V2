@@ -55,6 +55,9 @@ const contentHtml = body.slice(contentStart, contentEnd);
 const filmJsMatch = html.match(/\/\* @hero-film:start \*\/([\s\S]*?)\/\* @hero-film:end \*\//);
 if (!filmJsMatch) throw new Error("hero-film script markers not found");
 const filmJs = filmJsMatch[1].trim();
+const gapJsMatch = html.match(/\/\* @gap-path:start \*\/([\s\S]*?)\/\* @gap-path:end \*\//);
+if (!gapJsMatch) throw new Error("gap-path script markers not found");
+const gapJs = gapJsMatch[1].trim();
 
 // ---- collect + rename content class tokens ---------------------------------
 // Tokens come from class attributes in the CONTENT + nav/overlay/footer; only
@@ -284,6 +287,9 @@ const js = `/* hp2-combined.js v1.0.0 — pulseofp3.org homepage rebuild
 
   // Hero film lightbox, copied from index.html (@hero-film markers)
   ${assertSafe("hero-film", filmJs)}
+
+  // Gap path band (WHY section), copied from index.html (@gap-path markers)
+  ${assertSafe("gap-path", gapJs)}
 
   /*
     Legacy-script guard for the footer (Sep 9 2026). p3footerfix 1.4.0 is still

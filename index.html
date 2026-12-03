@@ -269,26 +269,99 @@ a { text-decoration: none; color: inherit; }
 @keyframes lc-s{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* ===================================================================== */
-/* WHY — compact stat-led gap section                                     */
+/* GAP PATH — the problem, drawn (Thomas, Dec 2 2026). Replaced the three  */
+/* stat cards. A student's line from Talent stalls at "No network or       */
+/* mentor.", mentors connect, the line completes and races to Career Goals. */
+/* One 11s loop, started on scroll by the @gap-path script (data-run).     */
+/* Maroon matches the For Institutions band.                               */
 /* ===================================================================== */
-.why { background: var(--warm-gray); padding: 44px 48px; }
-.why .section-header { margin-bottom: 32px; }
-.why-inner { max-width: 1100px; margin: 0 auto; }
-.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.why-card {
-  background: #fff; border-radius: var(--radius-lg);
-  padding: 30px 28px 28px; text-align: center;
-  box-shadow: 0 2px 10px rgba(74,16,32,0.05);
-  transition: all var(--transition);
+.gp {
+  position: relative; overflow: hidden; color: #fff; padding: 40px 48px 30px;
+  background: radial-gradient(ellipse 55% 70% at 80% 50%, rgba(217,58,58,0.16), transparent 70%),
+              linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 55%, var(--maroon-deep) 100%);
 }
-.why-card:hover { transform: translateY(-5px); box-shadow: 0 18px 44px rgba(74,16,32,0.10); }
-.why-card .num {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 52px; font-weight: 700; line-height: 1;
-  color: var(--crimson); letter-spacing: -0.02em; margin-bottom: 10px;
+.gp-inner { max-width: 1100px; margin: 0 auto; }
+.gp .section-header { margin-bottom: 0; }
+.gp .section-header h2 { color: #fff; }
+.gp .section-header .section-tag { margin-bottom: 12px; }
+.gp .section-header p.gp-note { color: rgba(255,255,255,0.72); margin-top: 8px; }
+.gp-note strong { color: #fff; font-weight: 700; }
+.gp-path { position: relative; max-width: 780px; height: 140px; margin: 16px auto 0; }
+.gp-trk { position: absolute; left: 24px; right: 24px; top: 74px; height: 3px; }
+.gp-base { position: absolute; left: 0; width: 34%; top: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.32); }
+.gp-dash { position: absolute; left: 34%; right: 0; top: 0; height: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.32) 0 8px, transparent 8px 15px); }
+/* the fill line and the student move as one: the dot rides the end of the fill */
+.gp-prog { position: absolute; left: 0; top: -1px; height: 5px; width: 0; border-radius: 5px; z-index: 1;
+  background: linear-gradient(90deg, rgba(217,58,58,0.55), var(--crimson)); box-shadow: 0 0 14px rgba(217,58,58,0.55); }
+.gp-dot { position: absolute; right: -10px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 4px var(--crimson), 0 0 22px 6px rgba(217,58,58,0.6); }
+.gp-dot::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--crimson); opacity: 0; }
+.gp-dot::after { content: ""; position: absolute; right: 50%; top: 50%; width: 110px; height: 9px; margin-top: -4.5px; border-radius: 9px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55)); opacity: 0; }
+.gp-badge { position: absolute; top: -22px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; display: grid; place-items: center; z-index: 2; }
+.gp-badge svg { width: 22px; height: 22px; }
+.gp-start { left: 0; background: var(--crimson); color: #fff; }
+.gp-goal { left: 100%; background: #3a0c19; border: 2.5px solid #fff; color: #fff; }
+.gp-goal::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid var(--crimson); opacity: 0; }
+.gp-lab { position: absolute; top: 32px; font-weight: 600; font-size: 15px; white-space: nowrap; transform: translateX(-50%); color: #fff; }
+.gp-lab-start { left: 0; }
+.gp-lab-goal { left: 100%; }
+.gp-pill { position: absolute; left: 37%; top: -19px; transform-origin: left center; display: flex; align-items: center; gap: 8px; z-index: 1;
+  background: #3a0c19; border: 1.5px solid rgba(255,255,255,0.4); border-radius: 50px; padding: 7px 16px 7px 12px;
+  font-size: 14.5px; font-weight: 600; color: #fff; white-space: nowrap; }
+.gp-pill svg { width: 18px; height: 18px; color: var(--crimson); flex: none; }
+.gp-men { position: absolute; left: 34%; right: 0; top: -74px; height: 74px; }
+.gp-m { position: absolute; top: 0; width: 30px; margin-left: -15px; transform: scale(0); transform-origin: 50% 100%; }
+.gp-m svg { display: block; width: 30px; height: 30px; }
+.gp-m::after { content: ""; position: absolute; left: 14px; top: 32px; width: 2px; height: 40px; transform: scaleY(0); transform-origin: top;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.85) 0 4px, transparent 4px 7px); }
+.gp-m1 { left: 22%; } .gp-m2 { left: 50%; } .gp-m3 { left: 78%; }
+.gp-burst { position: absolute; left: 100%; top: 1px; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.gp-burst i { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 2px; opacity: 0; }
+
+.gp[data-run] .gp-prog { animation: gp-prog 11s infinite; }
+.gp[data-run] .gp-dot::before { animation: gp-ripple 11s infinite; }
+.gp[data-run] .gp-dot::after { animation: gp-trail 11s infinite; }
+.gp[data-run] .gp-pill { animation: gp-pill 11s infinite; }
+.gp[data-run] .gp-m, .gp[data-run] .gp-m::after { animation: gp-men 11s infinite; }
+.gp[data-run] .gp-m::after { animation-name: gp-con; }
+.gp[data-run] .gp-m2, .gp[data-run] .gp-m2::after { animation-delay: .18s; }
+.gp[data-run] .gp-m3, .gp[data-run] .gp-m3::after { animation-delay: .36s; }
+.gp[data-run] .gp-goal { animation: gp-arrive 11s infinite; }
+.gp[data-run] .gp-goal::after { animation: gp-ring 11s infinite; }
+.gp[data-run] .gp-burst i { animation: gp-pop 11s infinite cubic-bezier(.2,.7,.3,1); }
+@keyframes gp-prog { 0% { width: 0; opacity: 1; animation-timing-function: cubic-bezier(.3,.1,.25,1); } 21% { width: 31%; animation-timing-function: cubic-bezier(.45,0,.55,1); } 25% { width: 33%; animation-timing-function: cubic-bezier(.45,0,.55,1); } 29% { width: 31%; animation-timing-function: cubic-bezier(.45,0,.55,1); } 33% { width: 32.6%; animation-timing-function: cubic-bezier(.45,0,.55,1); } 37%, 49% { width: 31.2%; animation-timing-function: cubic-bezier(.7,0,.2,1); } 61%, 90% { width: 100%; opacity: 1; } 96% { width: 100%; opacity: 0; } 100% { width: 0; opacity: 0; } }
+@keyframes gp-ripple { 0%, 23% { opacity: 0; transform: scale(1); } 25% { opacity: .7; transform: scale(1); } 29% { opacity: 0; transform: scale(1.9); } 31% { opacity: 0; transform: scale(1); } 33% { opacity: .7; transform: scale(1); } 37% { opacity: 0; transform: scale(1.9); } 47% { opacity: 0; transform: scale(1); } 49% { opacity: 1; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(2.8); } }
+@keyframes gp-trail { 0%, 50% { opacity: 0; } 54%, 58% { opacity: .85; } 62%, 100% { opacity: 0; } }
+@keyframes gp-pill { 0%, 23% { opacity: 1; transform: scale(1); } 25% { transform: scale(1.05); } 28%, 31% { transform: scale(1); } 33% { transform: scale(1.05); } 36%, 38% { opacity: 1; transform: scale(1); } 42%, 93% { opacity: 0; transform: translateY(-6px) scale(.96); } 98%, 100% { opacity: 1; transform: none; } }
+@keyframes gp-men { 0%, 38% { transform: scale(0); } 42% { transform: scale(1.12); } 44%, 90% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes gp-con { 0%, 43% { transform: scaleY(0); } 47%, 90% { transform: scaleY(1); opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes gp-arrive { 0%, 61% { background: #3a0c19; border-color: #fff; transform: scale(1); } 62% { transform: scale(1.06); } 63.2% { background: var(--crimson); border-color: var(--crimson); transform: scale(.82); } 65.5% { transform: scale(1.18); } 67.5% { transform: scale(.96); } 69%, 91% { background: var(--crimson); border-color: var(--crimson); transform: scale(1); } 96%, 100% { background: #3a0c19; border-color: #fff; transform: scale(1); } }
+@keyframes gp-ring { 0%, 62% { opacity: 0; transform: scale(.7); } 64% { opacity: .9; transform: scale(.7); } 76%, 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes gp-pop { 0%, 63% { opacity: 0; transform: translate(-50%,-50%) rotate(0) scale(.4); } 64% { opacity: 1; transform: translate(-50%,-50%) rotate(0) scale(1); } 72% { opacity: 1; } 77%, 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(.9); } }
+/* reduced motion: the finished picture, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .gp .gp-prog, .gp .gp-dot::before, .gp .gp-dot::after, .gp .gp-pill, .gp .gp-m, .gp .gp-m::after, .gp .gp-goal, .gp .gp-goal::after, .gp .gp-burst i { animation: none !important; }
+  .gp-prog { width: 100%; }
+  .gp-dot, .gp-pill, .gp-burst { display: none; }
+  .gp-m, .gp-m::after { transform: none; }
+  .gp-goal { background: var(--crimson); border-color: var(--crimson); }
 }
-.why-card p { font-size: 14.5px; color: var(--light-text); line-height: 1.55; max-width: 260px; margin: 0 auto; }
-.why-card p strong { color: #333; font-weight: 600; }
+@media (max-width: 600px) {
+  .gp-pill { font-size: 13px; padding: 5px 12px 5px 9px; gap: 6px; left: 28%; top: -54px; }
+  .gp-pill::after { content: ""; position: absolute; left: 20px; top: 100%; width: 2px; height: 22px; margin-left: -1px;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,0.32) 0 4px, transparent 4px 7px); }
+  .gp-pill svg { width: 15px; height: 15px; }
+  .gp-lab { font-size: 14px; }
+  .gp-badge { width: 40px; height: 40px; margin-left: -20px; top: -19px; }
+  .gp-badge svg { width: 19px; height: 19px; }
+  .gp-trk { left: 20px; right: 20px; }
+  .gp-lab-start { transform: translateX(-20px); }
+  .gp-lab-goal { transform: translateX(calc(-100% + 20px)); }
+  .gp-m { width: 26px; margin-left: -13px; }
+  .gp-m svg { width: 26px; height: 26px; }
+  .gp-m::after { left: 12px; top: 28px; height: 46px; }
+}
 
 /* ===================================================================== */
 /* SHOWCASE ROWS — real product screenshots                               */
@@ -660,7 +733,6 @@ a { text-decoration: none; color: inherit; }
   .fr.flip .fr-visual { order: 2; }
   .fr p.lede { max-width: 620px; }
 
-  .why-grid { grid-template-columns: 1fr; gap: 14px; max-width: 480px; margin: 0 auto; }
   .aud-grid { grid-template-columns: 1fr; gap: 14px; max-width: 480px; margin: 0 auto; }
   .inst-inner { grid-template-columns: 1fr; gap: 40px; }
   .inst-copy { order: 1; }
@@ -675,7 +747,7 @@ a { text-decoration: none; color: inherit; }
    landscape land here too (Thomas, Nov 12 2026). The three-card rows stay three across
    instead of stacking. */
 @media (min-width: 860px) and (max-width: 1100px) {
-  .why-grid, .aud-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: none; margin: 0; }
+  .aud-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: none; margin: 0; }
 }
 
 /* ≤991px — mobile nav, values from fs-combined.js */
@@ -707,11 +779,7 @@ a { text-decoration: none; color: inherit; }
   .hero-trust { display: none; }
   .hero-proof { display: flex; }
 
-  .why { padding: 32px 16px; }
-  .why .section-header { margin-bottom: 22px; }
-  .why-card { padding: 24px 22px 22px; }
-  .why-card .num { font-size: 38px; }
-  .why-card p { font-size: 13.5px; }
+  .gp { padding: 34px 16px 24px; }
 
   .showcase { padding: 40px 16px 12px; }
   .section-header { margin-bottom: 28px; }
@@ -964,26 +1032,28 @@ a { text-decoration: none; color: inherit; }
   <div class="lc-wrap"><div class="lc-fl"></div><div class="lc-fr"></div><div class="lc-track"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/csu.png" alt="Chicago State University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/xavier.png" alt="Xavier University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/langston.png" alt="Langston University" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/nyu.png" alt="New York University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/google.png" alt="Google" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/lsu.png" alt="Louisiana State University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/mbk.png" alt="My Brother's Keeper" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/project-hood.png" alt="Project H.O.O.D." style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/cps.png" alt="Chicago Public Schools" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/100bm.png" alt="100 Black Men" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/gilead.png" alt="Gilead Sciences" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/lurie.png" alt="Lurie Children's Hospital" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/csu.png" alt="Chicago State University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/xavier.png" alt="Xavier University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/langston.png" alt="Langston University" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/nyu.png" alt="New York University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/google.png" alt="Google" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/lsu.png" alt="Louisiana State University" style="height:32px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/mbk.png" alt="My Brother's Keeper" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/project-hood.png" alt="Project H.O.O.D." style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/cps.png" alt="Chicago Public Schools" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/100bm.png" alt="100 Black Men" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/gilead.png" alt="Gilead Sciences" style="height:36px;width:auto;" loading="lazy"><img src="https://tparis7.github.io/Mentor-Page-Redesign/logos/lurie.png" alt="Lurie Children's Hospital" style="height:36px;width:auto;" loading="lazy"></div></div>
 </section>
 
-<!-- ===== WHY — the gap, told in three numbers ===== -->
-<section class="why">
-  <div class="why-inner">
+<!-- ===== WHY — the gap, drawn: talent stalls without a network or mentor (Thomas, Dec 2 2026) ===== -->
+<section class="gp" id="hp2Gap">
+  <div class="gp-inner">
     <div class="section-header">
-      <span class="section-tag tag-crimson">Why P3 exists</span>
+      <span class="section-tag tag-light">Why P3 exists</span>
       <h2>Ambition isn't the gap. <br class="m-br"><span class="accent">Access is.</span></h2>
-      <p>The next generation isn't short on talent. It's short on the mentors, networks, and guidance that turn potential into a career.</p>
+      <p class="gp-note">Students are <strong>5x more likely to succeed</strong> with a mentor in their corner.</p>
     </div>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="num">30%</div>
-        <p>of students have <strong>regular access to a mentor</strong></p>
-      </div>
-      <div class="why-card">
-        <div class="num">85%</div>
-        <p>of jobs are filled through <strong>professional networks</strong></p>
-      </div>
-      <div class="why-card">
-        <div class="num">5x</div>
-        <p>more likely to succeed <strong>with a mentor in their corner</strong></p>
+    <div class="gp-path" role="img" aria-label="A student's path from talent to career goals breaks where there is no network or mentor. When mentors are added, the path completes and the student reaches career goals faster.">
+      <div class="gp-trk">
+        <div class="gp-base"></div><div class="gp-dash"></div>
+        <div class="gp-men">
+          <div class="gp-m gp-m1"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#D93A3A" stroke="#fff" stroke-width="2"/><path fill="#fff" d="M15 7.5a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2Zm0 8.6c3.6 0 6.3 2.2 6.3 5v1.4H8.7v-1.4c0-2.8 2.7-5 6.3-5Z"/></svg></div>
+          <div class="gp-m gp-m2"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#D93A3A" stroke="#fff" stroke-width="2"/><path fill="#fff" d="M15 7.5a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2Zm0 8.6c3.6 0 6.3 2.2 6.3 5v1.4H8.7v-1.4c0-2.8 2.7-5 6.3-5Z"/></svg></div>
+          <div class="gp-m gp-m3"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#D93A3A" stroke="#fff" stroke-width="2"/><path fill="#fff" d="M15 7.5a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2Zm0 8.6c3.6 0 6.3 2.2 6.3 5v1.4H8.7v-1.4c0-2.8 2.7-5 6.3-5Z"/></svg></div>
+        </div>
+        <span class="gp-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.8 12.3l1.7-1.7a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7"/><path d="M5.2 11.7l-1.7 1.7a4.5 4.5 0 0 0 6.4 6.4l1.7-1.7"/><path d="M8 2v3M2 8h3M16 22v-3M22 16h-3"/></svg>No network or mentor.</span>
+        <div class="gp-prog"><div class="gp-dot"></div></div>
+        <span class="gp-badge gp-start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6Q13.4 10.6 21.4 12Q13.4 13.4 12 21.4Q10.6 13.4 2.6 12Q10.6 10.6 12 2.6Z"/></svg></span>
+        <span class="gp-badge gp-goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21V3.5"/><path d="M7 4h10.5l-2.4 4 2.4 4H7"/></svg></span>
+        <span class="gp-burst" data-gp-burst aria-hidden="true"></span>
+        <span class="gp-lab gp-lab-start">Talent</span><span class="gp-lab gp-lab-goal">Career Goals</span>
       </div>
     </div>
   </div>
@@ -1328,6 +1398,32 @@ a { text-decoration: none; color: inherit; }
     });
   });
 })();
+
+/* @gap-path:start */
+/* Gap path (Thomas, Dec 2 2026): confetti for the Career Goals arrival, and the
+   11s loop starts once the band is half in view. ids and data attributes only: the build renames classes. */
+(function gapPath(){
+  var band = document.getElementById('hp2Gap');
+  if (!band) return;
+  var burst = band.querySelector('[data-gp-burst]');
+  if (burst && !burst.childNodes.length) {
+    var cols = ['#D93A3A', '#fff', '#F5B83D', '#fff', '#ff8a80'], seed = 7, h = '';
+    var rnd = function(){ seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    for (var k = 0; k < 14; k++) {
+      var a = -Math.PI * (0.05 + 0.9 * k / 13) + (rnd() - 0.5) * 0.25, d = 34 + rnd() * 26;
+      h += '<i style="background:' + cols[k % 5] + ';' + (k % 3 ? '' : 'border-radius:50%;width:6px;height:6px;') +
+        '--dx:' + (Math.cos(a) * d).toFixed(1) + 'px;--dy:' + (Math.sin(a) * d).toFixed(1) + 'px;--r:' + Math.round(rnd() * 300 - 150) + 'deg"></i>';
+    }
+    burst.innerHTML = h;
+  }
+  var start = function(){ band.setAttribute('data-run', ''); };
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { start(); io.disconnect(); } });
+  }, { threshold: 0.5 });
+  io.observe(band);
+})();
+/* @gap-path:end */
 
 /* @hero-film:start */
 /* Hero film lightbox (Thomas, Nov 28 2026). ids and data attributes only: the build renames classes. */

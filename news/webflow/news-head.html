@@ -1,0 +1,7 @@
+<!-- ============================================================
+     /news (Pulse Network): Page Settings → Custom Code → Inside <head> tag
+     ============================================================ -->
+<!-- fouc guard: hide Webflow's blank page until news-combined.js has drawn ours.
+     6s safety timeout reveals the page if the script ever fails. -->
+<style>body:not(.nw-active){visibility:hidden !important}</style>
+<script>setTimeout(function(){if(document.body&&!document.body.classList.contains('nw-active')){document.body.classList.add('nw-active');}},6000)</script>

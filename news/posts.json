@@ -2,7 +2,7 @@
   "_readme": "Content for pulseofp3.org/news (Pulse Network). Edit, push, and the live page follows in about 10 minutes, with no Webflow publish. A post with \"draft\": true only shows with ?preview=1 on the URL. Dates are YYYY-MM-DD. cover is a file in news/img/. body is HTML. No em dashes in copy. P3 = the nonprofit, Pulse = the platform. Optional per post: seoTitle (the browser tab and Google title, when it should differ from the headline), updated (YYYY-MM-DD), faq ([{q, a}], shown at the end and sent to Google as FAQ data; good for comparison and guide articles).",
   "featured": "pulse-2-2-0",
   "categories": [
-    "Platform updates",
+    "Platform",
     "Partner spotlights",
     "Guides",
     "Comparisons",
@@ -12,7 +12,7 @@
     {
       "slug": "pulse-2-2-0",
       "draft": true,
-      "category": "Platform updates",
+      "category": "Platform",
       "title": "Pulse 2.2.0 brings Community to the app",
       "description": "Reads, events, partner programs and student questions now sit in one Community tab on iOS and Android.",
       "date": "2026-12-10",
@@ -25,7 +25,7 @@
     {
       "slug": "community-on-the-web",
       "draft": true,
-      "category": "Platform updates",
+      "category": "Platform",
       "title": "Community comes to Pulse on the web",
       "description": "The same Community students and mentors use in the app now opens in any browser at platform.pulseofp3.org.",
       "date": "2026-12-02",

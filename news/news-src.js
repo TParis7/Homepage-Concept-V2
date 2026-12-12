@@ -66,6 +66,11 @@
   var SITE = 'https://www.pulseofp3.org/news';
   var ORG = { '@type': 'Organization', name: 'The Pulse of Perseverance Project', alternateName: 'P3', url: 'https://www.pulseofp3.org/' };
   var LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
+  var ICON = {
+    pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg>'
+  };
   var LOGO = 'https://cdn.prod.website-files.com/69b02f65f0068e9fb16f09f7/69b02f65f0068e9fb16f0df1_P3%20Logo.svg';
   var TITLE = 'Pulse Network: News, Updates and Guides from P3';
   var DESC = 'News from P3 and the Pulse community: platform updates, partner spotlights, and mentorship and scholarship guides for students and mentors.';
@@ -94,8 +99,7 @@
     var cats = ['All'].concat(DATA.categories.filter(function (c) { return posts.some(function (p) { return p.category === c; }); }));
     var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
     root.innerHTML =
-      '<section class="nw-hero"><div class="nw-wrap"><div class="nw-title"><h1>Pulse Network</h1>' +
-      '<p class="nw-lede">News and stories from P3 and the Pulse community: platform updates, partner spotlights and guides for students and mentors.</p></div>' +
+      '<section class="nw-hero"><div class="nw-wrap"><h1>Pulse Network</h1>' +
       '<div class="nw-top">' +
       (feat ? '<a class="nw-feat" href="' + esc(url(feat.slug)) + '" data-slug="' + esc(feat.slug) + '"><img src="' + esc(IMG + feat.cover) + '" alt="' + esc(feat.coverAlt || '') + '">' +
         '<div class="nw-feat-t"><span class="nw-cat">Featured · ' + esc(feat.category) + '</span><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.description) + '</p><span class="nw-meta">' + meta(feat) + '</span></div></a>' : '') +
@@ -109,9 +113,18 @@
       cats.map(function (c) { return '<button type="button" class="nw-chip" aria-pressed="' + (c === state.cat) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       (DATA.reads.length ? '<label class="nw-rt"><input type="checkbox"' + (state.reads ? ' checked' : '') + '><span class="nw-sw"></span><span>Include picks from Reads</span></label>' : '') +
       '</div><div class="nw-grid" id="nw-grid"></div></main>' +
-      '<section class="nw-pitch"><div class="nw-wrap"><div><h2>Partner with P3 and we will tell your story here.</h2>' +
-      '<p>Every new partner gets a spotlight on Pulse Network, written with your team and ready to share on LinkedIn.</p></div>' +
-      '<a class="nw-btn nw-btn-red" href="https://enterprise.pulseofp3.org/overview">Become a partner</a></div></section>';
+      '<section class="nw-pitch"><div class="nw-wrap nw-pitch-in"><div class="nw-pitch-t"><span class="nw-pitch-tag">For partners</span>' +
+      '<h2>Partner with P3 and we will tell your story here.</h2>' +
+      '<p>Every new partner gets a spotlight on Pulse Network.</p>' +
+      '<ul class="nw-pitch-list"><li>' + ICON.pen + '<span>Written with your team and approved by you</span></li>' +
+      '<li>' + ICON.phone + '<span>Shown to students and mentors in the Pulse app</span></li>' +
+      '<li>' + ICON.share + '<span>Your own link, ready to share on LinkedIn</span></li></ul>' +
+      '<a class="nw-btn nw-btn-red" href="https://enterprise.pulseofp3.org/overview">Become a partner</a></div>' +
+      '<div class="nw-stack" aria-hidden="true"><div class="nw-sc nw-sc-b"><img src="' + IMG + 'mentor.webp" alt="" loading="lazy"></div>' +
+      '<div class="nw-sc nw-sc-m"><img src="' + IMG + 'students.webp" alt="" loading="lazy"></div>' +
+      '<div class="nw-sc nw-sc-f"><div class="nw-sc-logo">Your logo</div><span class="nw-cat">Featured · Partner spotlights</span>' +
+      '<strong>Your organization joins Pulse</strong><span class="nw-sc-meta">Pulse Network · pulseofp3.org</span>' +
+      '<span class="nw-sc-li">' + LI + 'Shared on LinkedIn</span></div></div></div></section>';
     root.querySelector('.nw-chips').addEventListener('click', function (e) {
       var b = e.target.closest('.nw-chip'); if (!b) return;
       state.cat = b.textContent; state.shown = 6;
@@ -121,6 +134,11 @@
     var rt = root.querySelector('.nw-rt input');
     if (rt) rt.addEventListener('change', function () { state.reads = rt.checked; fillGrid(feat); });
     fillGrid(feat);
+    var st = root.querySelector('.nw-stack');
+    if (st && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { st.classList.add('nw-in'); io.disconnect(); } }, { threshold: 0.35 });
+      io.observe(st);
+    } else if (st) st.classList.add('nw-in');
   }
   function fillGrid(feat) {
     var grid = document.getElementById('nw-grid');

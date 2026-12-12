@@ -1,7 +1,13 @@
 {
-  "_readme": "Content for pulseofp3.org/news (Pulse Network). Edit, push, and the live page follows in about 10 minutes, with no Webflow publish. A post with \"draft\": true only shows with ?preview=1 on the URL. Dates are YYYY-MM-DD. cover is a file in news/img/. body is HTML. No em dashes in copy. P3 = the nonprofit, Pulse = the platform.",
+  "_readme": "Content for pulseofp3.org/news (Pulse Network). Edit, push, and the live page follows in about 10 minutes, with no Webflow publish. A post with \"draft\": true only shows with ?preview=1 on the URL. Dates are YYYY-MM-DD. cover is a file in news/img/. body is HTML. No em dashes in copy. P3 = the nonprofit, Pulse = the platform. Optional per post: seoTitle (the browser tab and Google title, when it should differ from the headline), updated (YYYY-MM-DD), faq ([{q, a}], shown at the end and sent to Google as FAQ data; good for comparison and guide articles).",
   "featured": "pulse-2-2-0",
-  "categories": ["Platform updates", "Partner spotlights", "Guides", "Comparisons", "Stories"],
+  "categories": [
+    "Platform updates",
+    "Partner spotlights",
+    "Guides",
+    "Comparisons",
+    "Stories"
+  ],
   "posts": [
     {
       "slug": "pulse-2-2-0",
@@ -53,12 +59,39 @@
       "author": "The P3 Team",
       "cover": "connections.webp",
       "coverAlt": "Mentors and students connected in a network",
-      "body": "<div class=\"nw-key\"><b>The short answer.</b> Paid marketplaces give quick access to busy professionals, usually one session at a time. Free nonprofit platforms like Pulse focus on longer mentorships matched to your goals, at no cost to students.</div><p>If you are looking for a mentor, you have more options than ever, and they work very differently. Here is how the three main kinds compare.</p><h2>Side by side</h2><div class=\"nw-scroll\"><table><thead><tr><th></th><th>Paid marketplaces</th><th>School programs</th><th>Pulse by P3</th></tr></thead><tbody><tr><td>Cost to students</td><td>Per session or monthly</td><td>Free, if your school offers one</td><td>Free</td></tr><tr><td>How you are matched</td><td>You browse and book</td><td>Assigned</td><td>Matched to your goals</td></tr><tr><td>How long</td><td>Usually single calls</td><td>Often one term</td><td>Ongoing</td></tr><tr><td>Beyond the call</td><td>Varies</td><td>Varies</td><td>Scholarships, milestones and Community</td></tr></tbody></table></div><h2>What to ask before you sign up</h2><ul><li>Who pays, and what happens when a free trial ends?</li><li>Will you talk to the same mentor more than once?</li><li>Is there help beyond the call, like scholarships or internships?</li></ul><blockquote>The best mentor is the one who is still there six months later.</blockquote><h2>Where Pulse fits</h2><p>Pulse is the free platform from P3, a nonprofit. Students are matched with vetted mentors and can track milestones, find scholarships and ask questions in Community.</p>"
+      "body": "<div class=\"nw-key\"><b>The short answer.</b> Paid marketplaces give quick access to busy professionals, usually one session at a time. Free nonprofit platforms like Pulse focus on longer mentorships matched to your goals, at no cost to students.</div><p>If you are looking for a mentor, you have more options than ever, and they work very differently. Here is how the three main kinds compare.</p><h2>Side by side</h2><div class=\"nw-scroll\"><table><thead><tr><th></th><th>Paid marketplaces</th><th>School programs</th><th>Pulse by P3</th></tr></thead><tbody><tr><td>Cost to students</td><td>Per session or monthly</td><td>Free, if your school offers one</td><td>Free</td></tr><tr><td>How you are matched</td><td>You browse and book</td><td>Assigned</td><td>Matched to your goals</td></tr><tr><td>How long</td><td>Usually single calls</td><td>Often one term</td><td>Ongoing</td></tr><tr><td>Beyond the call</td><td>Varies</td><td>Varies</td><td>Scholarships, milestones and Community</td></tr></tbody></table></div><h2>What to ask before you sign up</h2><ul><li>Who pays, and what happens when a free trial ends?</li><li>Will you talk to the same mentor more than once?</li><li>Is there help beyond the call, like scholarships or internships?</li></ul><blockquote>The best mentor is the one who is still there six months later.</blockquote><h2>Where Pulse fits</h2><p>Pulse is the free platform from P3, a nonprofit. Students are matched with vetted mentors and can track milestones, find scholarships and ask questions in Community.</p>",
+      "seoTitle": "Free vs Paid Mentorship Platforms for Students (2027 Comparison)",
+      "faq": [
+        {
+          "q": "Is Pulse free for students?",
+          "a": "Yes. Pulse is the free platform from P3, a nonprofit. Students pay nothing to be matched with a mentor."
+        },
+        {
+          "q": "What is the difference between a mentorship marketplace and a mentorship platform?",
+          "a": "A marketplace lets you browse and book single sessions, usually for a fee. A platform like Pulse matches you with a mentor for an ongoing relationship and adds tools such as milestones and scholarships."
+        },
+        {
+          "q": "How do I get a mentor on Pulse?",
+          "a": "Download Pulse on iOS or Android, or sign in on the web, tell it your goals and interests, and you are matched with vetted mentors in your field."
+        }
+      ]
     }
   ],
   "reads": [
-    {"title": "Spending in-person time with friends is the biggest predictor of whether college students flourish", "source": "The Conversation", "url": "https://theconversation.com/spending-in-person-time-with-friends-is-the-biggest-predictor-of-whether-college-students-flourish-293908"},
-    {"title": "We need to let go of the idea that the four-year degree is the only legitimate destination after high school", "source": "The Hechinger Report", "url": "https://hechingerreport.org/opinion-let-go-of-the-idea-that-four-year-degree-is-the-only-legitimate-destination-after-high-school/"},
-    {"title": "Making short-term training even shorter: Ultra-quick credentials", "source": "The Hechinger Report", "url": "https://hechingerreport.org/making-short-term-training-even-shorter-ultra-quick-credentials/"}
+    {
+      "title": "Spending in-person time with friends is the biggest predictor of whether college students flourish",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/spending-in-person-time-with-friends-is-the-biggest-predictor-of-whether-college-students-flourish-293908"
+    },
+    {
+      "title": "We need to let go of the idea that the four-year degree is the only legitimate destination after high school",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/opinion-let-go-of-the-idea-that-four-year-degree-is-the-only-legitimate-destination-after-high-school/"
+    },
+    {
+      "title": "Making short-term training even shorter: Ultra-quick credentials",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/making-short-term-training-even-shorter-ultra-quick-credentials/"
+    }
   ]
 }

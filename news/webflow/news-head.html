@@ -1,7 +1,10 @@
-<!-- ============================================================
-     /news (Pulse Network): Page Settings → Custom Code → Inside <head> tag
-     ============================================================ -->
-<!-- fouc guard: hide Webflow's blank page until news-combined.js has drawn ours.
-     6s safety timeout reveals the page if the script ever fails. -->
+<!-- /news (Pulse Network): page head code. Set through the Webflow API as this page's freeform head code.
+     Title, description and the social image (og-news.jpg) are in the page's SEO and Open Graph settings,
+     so link previews (LinkedIn, Slack, iMessage) read them without running scripts. -->
 <style>body:not(.nw-active){visibility:hidden !important}</style>
 <script>setTimeout(function(){if(document.body&&!document.body.classList.contains('nw-active')){document.body.classList.add('nw-active');}},6000)</script>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tparis7.github.io/Homepage-Concept-V2/news/og-news.jpg">
+<link rel="preconnect" href="https://tparis7.github.io">

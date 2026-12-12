@@ -39,17 +39,36 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(d) { var p = String(d || '').split('-'); return p.length === 3 ? MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : ''; }
-  function meta(p) { return esc(fmt(p.date)) + (p.minutes ? ' · ' + esc(p.minutes) + ' min read' : ''); }
+  function meta(p) { return '<time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time>' + (p.minutes ? ' · ' + esc(p.minutes) + ' min read' : ''); }
   function url(slug) { return PAGE + '?p=' + encodeURIComponent(slug) + (PREVIEW ? '&preview=1' : ''); }
   function setMeta(name, val) {
     var m = document.querySelector('meta[name="' + name + '"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', name); document.head.appendChild(m); }
     m.setAttribute('content', val);
   }
+  function setProp(prop, val) {
+    var m = document.querySelector('meta[property="' + prop + '"]');
+    if (!m) { m = document.createElement('meta'); m.setAttribute('property', prop); document.head.appendChild(m); }
+    m.setAttribute('content', val);
+  }
+  // Everything a crawler that runs scripts (Google) reads: title, description, canonical, social tags, JSON-LD.
+  // The static tags for /news itself are in Webflow's page settings; LinkedIn and Slack only ever see those.
+  function head(title, desc, canon, image, ld) {
+    document.title = title; setMeta('description', desc);
+    var c = document.querySelector('link[rel="canonical"]');
+    if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+    c.href = canon;
+    setProp('og:title', title); setProp('og:description', desc); setProp('og:url', canon); setProp('og:image', image);
+    setMeta('twitter:title', title); setMeta('twitter:description', desc); setMeta('twitter:image', image);
+    var el = document.getElementById('nw-ld') || document.createElement('script');
+    el.id = 'nw-ld'; el.type = 'application/ld+json'; el.textContent = JSON.stringify(ld); document.head.appendChild(el);
+  }
+  var SITE = 'https://www.pulseofp3.org/news';
+  var ORG = { '@type': 'Organization', name: 'The Pulse of Perseverance Project', alternateName: 'P3', url: 'https://www.pulseofp3.org/' };
   var LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
   var LOGO = 'https://cdn.prod.website-files.com/69b02f65f0068e9fb16f09f7/69b02f65f0068e9fb16f0df1_P3%20Logo.svg';
-  var TITLE = 'Pulse Network | News from P3';
-  var DESC = 'Platform updates, partner spotlights and guides for students and mentors, from P3 and the Pulse community.';
+  var TITLE = 'Pulse Network: News, Updates and Guides from P3';
+  var DESC = 'News from P3 and the Pulse community: platform updates, partner spotlights, and mentorship and scholarship guides for students and mentors.';
 
   var DATA = { posts: [], reads: [], categories: [] };
   var state = { cat: 'All', reads: false, shown: 6 };
@@ -68,8 +87,9 @@
 
   // ---------- index ----------
   function renderIndex() {
-    document.title = TITLE; setMeta('description', DESC);
     var posts = DATA.posts;
+    head(TITLE, DESC, SITE, CDN + 'og-news.jpg', { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Pulse Network', description: DESC, url: SITE, publisher: ORG,
+      mainEntity: { '@type': 'ItemList', itemListElement: posts.map(function (p, i) { return { '@type': 'ListItem', position: i + 1, url: SITE + '?p=' + encodeURIComponent(p.slug), name: p.title }; }) } });
     var feat = posts.filter(function (p) { return p.slug === DATA.featured; })[0] || posts[0];
     var cats = ['All'].concat(DATA.categories.filter(function (c) { return posts.some(function (p) { return p.category === c; }); }));
     var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
@@ -120,8 +140,6 @@
 
   // ---------- article ----------
   function renderArticle(p) {
-    document.title = p.title + ' | Pulse Network';
-    setMeta('description', p.description);
     var share = 'https://www.pulseofp3.org/news?p=' + encodeURIComponent(p.slug);
     var related = DATA.posts.filter(function (x) { return x !== p; }).sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); }).slice(0, 3);
     root.innerHTML =
@@ -131,19 +149,24 @@
       '<div class="nw-share"><a class="nw-li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + LI + 'Share on LinkedIn</a>' +
       '<button type="button" class="nw-copy">Copy link</button></div></div></div></header>' +
       '<div class="nw-cover"><img src="' + esc(IMG + p.cover) + '" alt="' + esc(p.coverAlt || '') + '"></div>' +
-      '<article class="nw-col nw-body">' + String(p.body || '').split('{img}').join(IMG) + '</article>' +
+      '<article class="nw-col nw-body">' + String(p.body || '').split('{img}').join(IMG) +
+      (p.faq && p.faq.length ? '<h2>Questions people ask</h2>' + p.faq.map(function (f) { return '<details class="nw-faq"><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join('') : '') +
+      '</article>' +
       (related.length ? '<section class="nw-related"><h2>More from Pulse Network</h2><div class="nw-grid">' + related.map(card).join('') + '</div></section>' : '');
     var cp = root.querySelector('.nw-copy');
     cp.addEventListener('click', function () {
       var done = function () { cp.textContent = 'Link copied'; setTimeout(function () { cp.textContent = 'Copy link'; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(share).then(done, function () {}); else done();
     });
-    var ld = document.getElementById('nw-ld') || document.createElement('script');
-    ld.id = 'nw-ld'; ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description,
-      datePublished: p.date, image: IMG + p.cover, author: { '@type': 'Organization', name: 'The Pulse of Perseverance Project' },
-      publisher: { '@type': 'Organization', name: 'The Pulse of Perseverance Project', logo: { '@type': 'ImageObject', url: LOGO } }, mainEntityOfPage: share });
-    document.head.appendChild(ld);
+    var graph = [
+      { '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, image: [IMG + p.cover],
+        articleSection: p.category, author: ORG, publisher: { '@type': 'Organization', name: ORG.name, logo: { '@type': 'ImageObject', url: LOGO } }, mainEntityOfPage: share },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'P3', item: 'https://www.pulseofp3.org/' },
+        { '@type': 'ListItem', position: 2, name: 'Pulse Network', item: SITE },
+        { '@type': 'ListItem', position: 3, name: p.title, item: share }] }];
+    if (p.faq && p.faq.length) graph.push({ '@type': 'FAQPage', mainEntity: p.faq.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) });
+    head((p.seoTitle || p.title) + ' | Pulse Network', p.description, share, IMG + p.cover, { '@context': 'https://schema.org', '@graph': graph });
   }
 
   // ---------- routing (?p=slug on the /news page) ----------

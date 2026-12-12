@@ -115,6 +115,9 @@
 #nw-root .nw-cta h3 { font-size: 22px; }
 #nw-root .nw-cta p { color: rgba(255,255,255,.75); font-size: 15px; margin: 0; }
 #nw-root .nw-cta a { color: #fff; text-decoration: none; }
+#nw-root .nw-faq { border-bottom: 1px solid var(--line); padding: 14px 0; }
+#nw-root .nw-faq summary { font: 600 18px/1.4 var(--d); cursor: pointer; }
+#nw-root .nw-faq p { margin: 10px 0 0; font-size: 16px; }
 #nw-root .nw-credit { font-size: 14px; color: var(--mute); }
 #nw-root .nw-related { padding: 24px 24px 88px; max-width: 1148px; margin: 0 auto; }
 #nw-root .nw-related h2 { font-size: 28px; margin-bottom: 24px; }

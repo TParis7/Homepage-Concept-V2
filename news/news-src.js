@@ -39,7 +39,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(d) { var p = String(d || '').split('-'); return p.length === 3 ? MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : ''; }
-  function meta(p) { return '<time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time>' + (p.minutes ? ' · ' + esc(p.minutes) + ' min read' : '') + (p.updated && p.updated !== p.date ? ' · Updated ' + esc(fmt(p.updated)) : ''); }
+  function meta(p) { return '<time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time>' + (p.link ? ' · ' + esc(p.linkLabel || 'Opens in a new tab') : p.minutes ? ' · ' + esc(p.minutes) + ' min read' : '') + (p.updated && p.updated !== p.date ? ' · Updated ' + esc(fmt(p.updated)) : ''); }
   // Published articles have their own Webflow CMS page at /stories/<slug> once posts.json says "articlePages": true
   // (real title, description and social image in the HTML, so LinkedIn and Slack previews work). Drafts, and
   // everything until then, open inside /news as ?p=<slug>.
@@ -48,6 +48,8 @@
   function post(slug) { return DATA.posts.filter(function (x) { return x.slug === slug; })[0]; }
   function hasPage(p) { return !!(DATA.articlePages && p && !p.draft); }
   function url(slug) { return hasPage(post(slug)) ? ART + encodeURIComponent(slug) : PAGE + '?p=' + encodeURIComponent(slug) + (PREVIEW ? '&preview=1' : ''); }
+  // A post with "link" (a PDF, say) has no article here: its cards open that address in a new tab.
+  function lk(p) { return p.link ? 'href="' + esc(p.link) + '" target="_blank" rel="noopener"' : 'href="' + esc(url(p.slug)) + '" data-slug="' + esc(p.slug) + '"'; }
   function abs(p) { return 'https://www.pulseofp3.org' + (hasPage(p) ? ART + encodeURIComponent(p.slug) : PAGE + '?p=' + encodeURIComponent(p.slug)); }
   function setMeta(name, val) {
     var m = document.querySelector('meta[name="' + name + '"]');
@@ -84,7 +86,7 @@
   var state = { cat: 'All', reads: false, shown: 6 };
 
   function card(p) {
-    return '<a class="nw-card" href="' + esc(url(p.slug)) + '" data-slug="' + esc(p.slug) + '">' +
+    return '<a class="nw-card" ' + lk(p) + '>' +
       '<img src="' + esc(IMG + p.cover) + '" alt="' + esc(p.coverAlt || '') + '" loading="lazy">' +
       '<span class="nw-cat">' + esc(p.category) + '</span><h3>' + esc(p.title) + '</h3>' +
       '<p>' + esc(p.description) + '</p><span class="nw-meta">' + meta(p) + '</span></a>';
@@ -106,10 +108,10 @@
     root.innerHTML =
       '<section class="nw-hero"><div class="nw-wrap"><h1>Pulse Network</h1>' +
       '<div class="nw-top' + (latest.length ? '' : ' nw-solo') + '">' +
-      (feat ? '<a class="nw-feat" href="' + esc(url(feat.slug)) + '" data-slug="' + esc(feat.slug) + '"><img src="' + esc(IMG + feat.cover) + '" alt="' + esc(feat.coverAlt || '') + '">' +
+      (feat ? '<a class="nw-feat" ' + lk(feat) + '><img src="' + esc(IMG + feat.cover) + '" alt="' + esc(feat.coverAlt || '') + '">' +
         '<div class="nw-feat-t"><span class="nw-cat">Featured · ' + esc(feat.category) + '</span><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.description) + '</p><span class="nw-meta">' + meta(feat) + '</span></div></a>' : '') +
       (latest.length ? '<div class="nw-latest"><h2>Latest</h2>' + latest.map(function (p) {
-        return '<a class="nw-row" href="' + esc(url(p.slug)) + '" data-slug="' + esc(p.slug) + '"><div><span class="nw-cat">' + esc(p.category) + '</span><h3>' + esc(p.title) + '</h3><span class="nw-meta">' + esc(fmt(p.date)) + '</span></div>' +
+        return '<a class="nw-row" ' + lk(p) + '><div><span class="nw-cat">' + esc(p.category) + '</span><h3>' + esc(p.title) + '</h3><span class="nw-meta">' + esc(fmt(p.date)) + (p.link ? ' · ' + esc(p.linkLabel || 'Link') : '') + '</span></div>' +
           '<img src="' + esc(IMG + p.cover) + '" alt="" loading="lazy"></a>';
       }).join('') + '</div>' : '') +
       '</div></div></section>' +
@@ -199,6 +201,7 @@
   function route() {
     var slug = ON_ART ? decodeURIComponent(location.pathname.slice(ART.length).replace(/\/$/, '')) : new URLSearchParams(location.search).get('p');
     var p = slug && post(slug);
+    if (p && p.link) { location.replace(p.link); return; }
     if (ON_ART && !p) { location.replace(PAGE); return; }
     if (!ON_ART && hasPage(p)) { location.replace(ART + encodeURIComponent(slug)); return; }
     if (p) renderArticle(p); else renderIndex();

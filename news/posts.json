@@ -1,5 +1,5 @@
 {
-  "_readme": "Content for pulseofp3.org/news (Pulse Network). Edit, push, and the live page follows in about 10 minutes, with no Webflow publish. A post with \"draft\": true only shows with ?preview=1 on the URL. Dates are YYYY-MM-DD. cover is a file in news/img/. body is HTML. No em dashes in copy. P3 = the nonprofit, Pulse = the platform. Optional per post: seoTitle (the browser tab and Google title, when it should differ from the headline), updated (YYYY-MM-DD), faq ([{q, a}], shown at the end and sent to Google as FAQ data; good for comparison and guide articles).",
+  "_readme": "Content for pulseofp3.org/news (Pulse Network). Edit, push, and the live page follows in about 10 minutes, with no Webflow publish. A post with \"draft\": true only shows with ?preview=1 on the URL. Dates are YYYY-MM-DD. cover is a file in news/img/. body is HTML. No em dashes in copy. P3 = the nonprofit, Pulse = the platform. Optional per post: seoTitle (the browser tab and Google title, when it should differ from the headline), updated (YYYY-MM-DD), faq ([{q, a}], shown at the end and sent to Google as FAQ data; good for comparison and guide articles). link (an address, such as a PDF): the card opens it in a new tab and the post has no article; linkLabel is the word shown beside the date (PDF).",
   "_articlePages": "Set articlePages to true once the Webflow 'Pulse Network Articles' template (/stories) has been published. From then on every published post opens at /stories/<slug>, and needs a published item with the same slug in that Webflow collection (see README).",
   "articlePages": false,
   "featured": "pulse-2-2-0",
@@ -71,16 +71,15 @@
       "slug": "annual-report-2026",
       "draft": true,
       "category": "Stories",
-      "title": "Annual Report 2026: the year we built to launch",
-      "seoTitle": "P3 Annual Report 2026: Pulse Launch, Pulse on Desktop and P3 Enterprise",
-      "description": "Three launches, 1,200+ students and mentors, and a first scholar in medical school. P3's 2026 Annual Report, kept up to date as the year closes.",
+      "title": "Annual Report 2026",
+      "description": "Three launches, 1,200+ students and mentors, and a first scholar in medical school. Read P3's 2026 Annual Report.",
       "date": "2026-12-08",
-      "minutes": 5,
       "author": "The P3 Team",
       "cover": "students.webp",
       "coverAlt": "Students gathered in a school hall at a P3 event",
-      "body": "<p>2026 was our launch year. P3 grew from a mobile app into a connected platform: an app for students and mentors, a web platform for every device, and a dashboard for the schools and programs that serve them.</p><p class=\"nw-live\"><strong>A living report.</strong> This page follows our Annual Report and changes when the report does. Each change is listed under Updates at the end.</p><div class=\"nw-stats\"><div><b>1,200+</b><span>students and mentors registered, up from about 800 at the end of 2025</span></div><div><b>150+</b><span>approved mentors answering student questions by video</span></div><div><b>850+</b><span>scholarships, internships and jobs, each reviewed by our team</span></div><div><b>+96%</b><span>monthly sign-ups in our national campaign year</span></div><div><b>334</b><span>milestones completed by students since April</span></div><div><b>$100K</b><span>in scholarships awarded since 2018</span></div></div><h2>Three launches, one platform</h2><p><strong>Pulse on Desktop</strong> opened in August, so students and mentors can use P3 in any browser with the same account as the app.</p><p><strong>Pulse 2.0 and P3 Enterprise</strong> followed in September. Every screen of the app was rebuilt, and for the first time schools and programs can bring P3 to all of their students, with a live view of their progress.</p><p><strong>Pulse Launch</strong> became the app's name in October. Same app, same account, and a name that says what it is built to do: help students launch into college and careers.</p><h2>The year, month by month</h2><ul class=\"nw-time\"><li><span>Feb</span><div><strong>Chicago State signs on</strong><p>A spring pilot connected 19 students with 14 mentors.</p></div></li><li><span>Apr</span><div><strong>A Webby nomination</strong><p>Re:framing Mentorship, our campaign with SixDegrees.org and VERSUS, was nominated at the 30th Webby Awards.</p></div></li><li><span>Spring</span><div><strong>1,000 members and a new site</strong><p>P3 passed 1,000 registered members, relaunched pulseofp3.org and added Milestones to the app.</p></div></li><li><span>May</span><div><strong>A Telly Award</strong><p>Re:framing Mentorship won Silver at the 47th Telly Awards.</p></div></li><li><span>Aug</span><div><strong>Pulse on Desktop</strong><p>platform.pulseofp3.org brings P3 to any browser.</p></div></li><li><span>Sep</span><div><strong>Pulse 2.0 and P3 Enterprise</strong><p>The app rebuilt, and institutions can subscribe online.</p></div></li><li><span>Oct</span><div><strong>Pulse Launch</strong><p>Our app takes its new name. StandOUT Youth in Houston becomes our first partner in Texas.</p></div></li><li><span>Nov</span><div><strong>Gold Anthem Award</strong><p>The 6th Anthem Awards gave Gold to Purpose, Produced, the SixDegrees.org program behind our campaign.</p></div></li><li><span>Nov</span><div><strong>Cocktails for Change</strong><p>Our benefit in Baton Rouge on November 20 brought supporters together for students.</p></div></li><li><span>Dec</span><div><strong>Community arrives</strong><p>Pulse 2.2.0 brings questions, reads, events and partner programs into one place.</p></div></li></ul><h2>Partnerships in action</h2><p>Students find P3 through the places they already trust: a campus, a school system, a youth program. In 2026 those partnerships grew from Chicago to Houston.</p><ul><li><strong>Chicago State University.</strong> The Provost signed our MOU on February 9. In the spring pilot, 15 of 18 students were matched with a mentor.</li><li><strong>Chicago Public Schools.</strong> The CPS/P3 Scholarship recognizes ambitious high school students every month. 56 CPS students are on P3.</li><li><strong>StandOUT Youth.</strong> Our first partner in Texas, set up on P3 Enterprise in October.</li><li><strong>Olive-Harvey College.</strong> A new partner this fall. In October and December we held two face-to-face sessions on campus, where transfer students explored careers in health and STEM.</li></ul><h2>Recognition</h2><ul><li>Gold at the 6th Anthem Awards, for Purpose, Produced, the SixDegrees.org program behind our campaign.</li><li>Silver Winner at the 47th Telly Awards for Re:framing Mentorship.</li><li>Nominee at the 30th Webby Awards.</li></ul><h2>Our scholars</h2><p>Austin Dellafosse, the first student to receive a P3 scholarship seven years ago, started medical school this fall. He is the reason we started, and the reason we keep going.</p><h2>Looking ahead to 2027</h2><p>Our focus is simple: bring Pulse Launch to more young people through the schools, cities and programs that already serve them, and show with real outcomes what happens when a student meets the right mentor.</p><h2>Updates</h2><ul class=\"nw-log\"><li><time datetime=\"2026-12-12\">Dec 12, 2026</time> First published here, with figures as of November 2026.</li></ul><div class=\"nw-cta\"><div><h3>Help a student take the next step</h3><p>Your gift keeps mentors, scholarships and career pathways free.</p></div><div class=\"nw-cta-b\"><a class=\"nw-btn nw-btn-red\" href=\"https://www.pulseofp3.org/donate\">Donate</a><a class=\"nw-btn nw-btn-ghost\" href=\"https://www.pulseofp3.org/for-mentors\">Become a mentor</a></div></div>",
-      "updated": "2026-12-12"
+      "updated": "2026-11-26",
+      "link": "https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view",
+      "linkLabel": "PDF"
     },
     {
       "slug": "cocktails-for-change-2026",
@@ -136,9 +135,54 @@
       "url": "https://hechingerreport.org/opinion-let-go-of-the-idea-that-four-year-degree-is-the-only-legitimate-destination-after-high-school/"
     },
     {
+      "title": "Why it’s more important than ever to jump-start entrepreneurial careers from the college classroom",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/why-its-more-important-than-ever-to-jump-start-entrepreneurial-careers-from-the-college-classroom-292831"
+    },
+    {
       "title": "Making short-term training even shorter: Ultra-quick credentials",
       "source": "The Hechinger Report",
       "url": "https://hechingerreport.org/making-short-term-training-even-shorter-ultra-quick-credentials/"
+    },
+    {
+      "title": "Why achieving your goals can leave you feeling so empty",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/why-achieving-your-goals-can-leave-you-feeling-so-empty-294825"
+    },
+    {
+      "title": "Schools teach students what to learn, but rarely teach them how to learn",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/student-voice-schools-teach-students-what-to-learn-but-rarely-teach-them-how-to-learn/"
+    },
+    {
+      "title": "AI may quickly generate ideas, but working with people leads to more creative ones",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/ai-may-quickly-generate-ideas-but-working-with-people-leads-to-more-creative-ones-292417"
+    },
+    {
+      "title": "As some colleges strain for students, others with hot majors are bursting at the seams",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/as-some-colleges-strain-for-students-others-with-hot-majors-are-bursting-at-the-seams/"
+    },
+    {
+      "title": "With free-tuition promises, some colleges try to untangle confusion over what they cost",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/with-free-tuition-promises-some-colleges-try-to-untangle-confusion-over-what-they-cost/"
+    },
+    {
+      "title": "Students creating documentaries with scientists deepens STEM belonging and public trust in science",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/students-creating-documentaries-with-scientists-deepens-stem-belonging-and-public-trust-in-science-293506"
+    },
+    {
+      "title": "As courting students gets tougher, colleges vie to make the admissions process friendlier",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/courting-students-college-admissions-process/"
+    },
+    {
+      "title": "New Farmers of America taught Black boys to envision futures in agriculture when racism made it difficult to imagine",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/new-farmers-of-america-taught-black-boys-to-envision-futures-in-agriculture-at-a-time-when-racism-made-it-difficult-to-imagine-295126"
     }
   ]
 }

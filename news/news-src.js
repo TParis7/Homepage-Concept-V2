@@ -39,7 +39,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(d) { var p = String(d || '').split('-'); return p.length === 3 ? MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : ''; }
-  function meta(p) { return '<time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time>' + (p.minutes ? ' · ' + esc(p.minutes) + ' min read' : ''); }
+  function meta(p) { return '<time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time>' + (p.minutes ? ' · ' + esc(p.minutes) + ' min read' : '') + (p.updated && p.updated !== p.date ? ' · Updated ' + esc(fmt(p.updated)) : ''); }
   // Published articles have their own Webflow CMS page at /stories/<slug> once posts.json says "articlePages": true
   // (real title, description and social image in the HTML, so LinkedIn and Slack previews work). Drafts, and
   // everything until then, open inside /news as ?p=<slug>.

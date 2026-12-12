@@ -72,13 +72,20 @@
     var posts = DATA.posts;
     var feat = posts.filter(function (p) { return p.slug === DATA.featured; })[0] || posts[0];
     var cats = ['All'].concat(DATA.categories.filter(function (c) { return posts.some(function (p) { return p.category === c; }); }));
+    var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
     root.innerHTML =
-      '<section class="nw-hero"><div class="nw-wrap"><h1>Pulse Network</h1>' +
-      '<p class="nw-lede">News and stories from P3 and the Pulse community: platform updates, partner spotlights and guides for students and mentors.</p>' +
+      '<section class="nw-hero"><div class="nw-wrap"><div class="nw-title"><h1>Pulse Network</h1>' +
+      '<p class="nw-lede">News and stories from P3 and the Pulse community: platform updates, partner spotlights and guides for students and mentors.</p></div>' +
+      '<div class="nw-top">' +
       (feat ? '<a class="nw-feat" href="' + esc(url(feat.slug)) + '" data-slug="' + esc(feat.slug) + '"><img src="' + esc(IMG + feat.cover) + '" alt="' + esc(feat.coverAlt || '') + '">' +
-        '<div class="nw-feat-t"><span class="nw-cat">Featured</span><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.description) + '</p><span class="nw-meta">' + meta(feat) + '</span></div></a>' : '') +
-      '</div></section>' +
-      '<main class="nw-wrap"><div class="nw-bar"><div class="nw-chips" role="group" aria-label="Filter by category">' +
+        '<div class="nw-feat-t"><span class="nw-cat">Featured · ' + esc(feat.category) + '</span><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.description) + '</p><span class="nw-meta">' + meta(feat) + '</span></div></a>' : '') +
+      (latest.length ? '<div class="nw-latest"><h2>Latest</h2>' + latest.map(function (p) {
+        return '<a class="nw-row" href="' + esc(url(p.slug)) + '" data-slug="' + esc(p.slug) + '"><div><span class="nw-cat">' + esc(p.category) + '</span><h3>' + esc(p.title) + '</h3><span class="nw-meta">' + esc(fmt(p.date)) + '</span></div>' +
+          '<img src="' + esc(IMG + p.cover) + '" alt="" loading="lazy"></a>';
+      }).join('') + '</div>' : '') +
+      '</div></div></section>' +
+      '<main class="nw-wrap"><h2 class="nw-allstories">More stories</h2>' +
+      '<div class="nw-bar"><div class="nw-chips" role="group" aria-label="Filter by category">' +
       cats.map(function (c) { return '<button type="button" class="nw-chip" aria-pressed="' + (c === state.cat) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       (DATA.reads.length ? '<label class="nw-rt"><input type="checkbox"' + (state.reads ? ' checked' : '') + '><span class="nw-sw"></span><span>Include picks from Reads</span></label>' : '') +
       '</div><div class="nw-grid" id="nw-grid"></div></main>' +
@@ -97,11 +104,14 @@
   }
   function fillGrid(feat) {
     var grid = document.getElementById('nw-grid');
-    var list = DATA.posts.filter(function (p) { return (state.cat === 'All' ? p !== feat : p.category === state.cat); });
+    // All: the stories not already in the featured slot or the Latest rail. A category: everything in it.
+    var top = [feat].concat(DATA.posts.filter(function (p) { return p !== feat; }).slice(0, 4));
+    var list = DATA.posts.filter(function (p) { return (state.cat === 'All' ? top.indexOf(p) < 0 : p.category === state.cat); });
+    var head = root.querySelector('.nw-allstories'); if (head) head.textContent = state.cat === 'All' ? 'More stories' : state.cat;
     var more = list.length > state.shown;
     var items = list.slice(0, state.shown).map(card);
     if (state.reads && state.cat === 'All') DATA.reads.forEach(function (r, i) { items.splice(Math.min(items.length, 1 + i * 2), 0, readCard(r)); });
-    if (!items.length) items.push('<p class="nw-empty">Stories are on the way. Check back soon.</p>');
+    if (!items.length) items.push('<p class="nw-empty">' + (DATA.posts.length ? 'You are all caught up. New stories land here.' : 'Stories are on the way. Check back soon.') + '</p>');
     if (more) items.push('<div class="nw-more"><button type="button" class="nw-btn nw-btn-line">Load more stories</button></div>');
     grid.innerHTML = items.join('');
     var mb = grid.querySelector('.nw-more button');

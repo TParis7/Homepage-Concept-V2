@@ -1,5 +1,7 @@
 {
   "_readme": "Content for pulseofp3.org/news (Pulse Network). Edit, push, and the live page follows in about 10 minutes, with no Webflow publish. A post with \"draft\": true only shows with ?preview=1 on the URL. Dates are YYYY-MM-DD. cover is a file in news/img/. body is HTML. No em dashes in copy. P3 = the nonprofit, Pulse = the platform. Optional per post: seoTitle (the browser tab and Google title, when it should differ from the headline), updated (YYYY-MM-DD), faq ([{q, a}], shown at the end and sent to Google as FAQ data; good for comparison and guide articles).",
+  "_articlePages": "Set articlePages to true once the Webflow 'Pulse Network Articles' template (/stories) has been published. From then on every published post opens at /stories/<slug>, and needs a published item with the same slug in that Webflow collection (see README).",
+  "articlePages": false,
   "featured": "pulse-2-2-0",
   "categories": [
     "Platform",

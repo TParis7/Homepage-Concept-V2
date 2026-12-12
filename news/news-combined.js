@@ -40,7 +40,15 @@
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(d) { var p = String(d || '').split('-'); return p.length === 3 ? MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : ''; }
   function meta(p) { return '<time datetime="' + esc(p.date) + '">' + esc(fmt(p.date)) + '</time>' + (p.minutes ? ' · ' + esc(p.minutes) + ' min read' : ''); }
-  function url(slug) { return PAGE + '?p=' + encodeURIComponent(slug) + (PREVIEW ? '&preview=1' : ''); }
+  // Published articles have their own Webflow CMS page at /stories/<slug> once posts.json says "articlePages": true
+  // (real title, description and social image in the HTML, so LinkedIn and Slack previews work). Drafts, and
+  // everything until then, open inside /news as ?p=<slug>.
+  var ART = '/stories/';
+  var ON_ART = location.pathname.indexOf(ART) === 0;
+  function post(slug) { return DATA.posts.filter(function (x) { return x.slug === slug; })[0]; }
+  function hasPage(p) { return !!(DATA.articlePages && p && !p.draft); }
+  function url(slug) { return hasPage(post(slug)) ? ART + encodeURIComponent(slug) : PAGE + '?p=' + encodeURIComponent(slug) + (PREVIEW ? '&preview=1' : ''); }
+  function abs(p) { return 'https://www.pulseofp3.org' + (hasPage(p) ? ART + encodeURIComponent(p.slug) : PAGE + '?p=' + encodeURIComponent(p.slug)); }
   function setMeta(name, val) {
     var m = document.querySelector('meta[name="' + name + '"]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', name); document.head.appendChild(m); }
@@ -94,7 +102,7 @@
   function renderIndex() {
     var posts = DATA.posts;
     head(TITLE, DESC, SITE, CDN + 'og-news.jpg', { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Pulse Network', description: DESC, url: SITE, publisher: ORG,
-      mainEntity: { '@type': 'ItemList', itemListElement: posts.map(function (p, i) { return { '@type': 'ListItem', position: i + 1, url: SITE + '?p=' + encodeURIComponent(p.slug), name: p.title }; }) } });
+      mainEntity: { '@type': 'ItemList', itemListElement: posts.map(function (p, i) { return { '@type': 'ListItem', position: i + 1, url: abs(p), name: p.title }; }) } });
     var feat = posts.filter(function (p) { return p.slug === DATA.featured; })[0] || posts[0];
     var cats = ['All'].concat(DATA.categories.filter(function (c) { return posts.some(function (p) { return p.category === c; }); }));
     var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
@@ -158,7 +166,7 @@
 
   // ---------- article ----------
   function renderArticle(p) {
-    var share = 'https://www.pulseofp3.org/news?p=' + encodeURIComponent(p.slug);
+    var share = abs(p);
     var related = DATA.posts.filter(function (x) { return x !== p; }).sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); }).slice(0, 3);
     root.innerHTML =
       '<header class="nw-head"><div class="nw-col"><div class="nw-crumb"><a href="' + esc(PAGE + (PREVIEW ? '?preview=1' : '')) + '" data-slug="">Pulse Network</a> / <b>' + esc(p.category) + '</b></div>' +
@@ -187,16 +195,18 @@
     head((p.seoTitle || p.title) + ' | Pulse Network', p.description, share, IMG + p.cover, { '@context': 'https://schema.org', '@graph': graph });
   }
 
-  // ---------- routing (?p=slug on the /news page) ----------
+  // ---------- routing (?p=slug on the /news page, or /stories/<slug> on the article template) ----------
   function route() {
-    var slug = new URLSearchParams(location.search).get('p');
-    var p = slug && DATA.posts.filter(function (x) { return x.slug === slug; })[0];
+    var slug = ON_ART ? decodeURIComponent(location.pathname.slice(ART.length).replace(/\/$/, '')) : new URLSearchParams(location.search).get('p');
+    var p = slug && post(slug);
+    if (ON_ART && !p) { location.replace(PAGE); return; }
+    if (!ON_ART && hasPage(p)) { location.replace(ART + encodeURIComponent(slug)); return; }
     if (p) renderArticle(p); else renderIndex();
     window.scrollTo(0, 0);
   }
   root.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-slug]');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !window.history.pushState) return;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !window.history.pushState || a.pathname !== location.pathname) return;
     e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); route();
   });
   window.addEventListener('popstate', route);
@@ -206,6 +216,7 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       DATA.featured = d.featured;
+      DATA.articlePages = !!d.articlePages;
       DATA.categories = d.categories || [];
       DATA.posts = (d.posts || []).filter(function (p) { return PREVIEW || !p.draft; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
       DATA.reads = d.reads || [];

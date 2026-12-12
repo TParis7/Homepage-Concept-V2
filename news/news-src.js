@@ -151,8 +151,9 @@
     var grid = document.getElementById('nw-grid');
     // All: the stories not already in the featured slot or the Latest rail. A category: everything in it.
     var top = [feat].concat(DATA.posts.filter(function (p) { return p !== feat; }).slice(0, 4));
-    var list = DATA.posts.filter(function (p) { return (state.cat === 'All' ? top.indexOf(p) < 0 : p.category === state.cat); });
-    var head = root.querySelector('.nw-allstories'); if (head) head.textContent = state.cat === 'All' ? 'More stories' : state.cat;
+    // All lists every live story, the featured one and the Latest rows included.
+    var list = DATA.posts.filter(function (p) { return state.cat === 'All' || p.category === state.cat; });
+    var head = root.querySelector('.nw-allstories'); if (head) head.textContent = state.cat === 'All' ? 'All stories' : state.cat;
     // While every story still fits in the top section there is nothing more to list: keep only the filters.
     var quiet = state.cat === 'All' && !list.length && DATA.posts.length > 0;
     root.querySelector('main.nw-wrap').classList.toggle('nw-quiet', quiet && !state.reads);

@@ -261,5 +261,43 @@
 #nw-root .nw-body p.nw-src { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.6; color: var(--mute); }
 #nw-root .nw-body p.nw-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 #nw-root .nw-scroll.nw-wide table { min-width: 760px; margin: 0; }
-#nw-root .nw-key.nw-hold { background: #fff7e0; border: 1.5px dashed #d9a400; }
-#nw-root blockquote small + small { color: #b26a00; font-weight: 600; }
+/* --- Dec 12 polish: draft note, byline mark, quotes, reader type --- */
+#nw-root .nw-av img { width: 24px; }
+#nw-root .nw-share .nw-x { margin-left: -4px; }
+#nw-root .nw-share .nw-copy .nw-x { margin-left: -4px; }
+#nw-root .nw-share a, #nw-root .nw-share button, #nw-root .nw-who small { white-space: nowrap; }
+#nw-root .nw-body p.nw-hold { display: inline-block; margin: 0 0 20px; padding: 4px 12px; border-radius: 999px; background: #fff3d1; color: #8a5a00; font: 600 12.5px/1.5 var(--f); }
+#nw-root .nw-body blockquote { position: relative; margin: 34px 0; padding: 26px 28px 24px 68px; background: #fff; border: 1px solid var(--line); border-left: 0; border-radius: 16px; box-shadow: 0 14px 34px -24px rgba(46,6,20,.35); font: 600 19px/1.5 var(--d); color: var(--ink); }
+#nw-root .nw-body blockquote::before { content: "\201C"; position: absolute; left: 22px; top: 12px; font: 700 64px/1 var(--d); color: var(--crimson); }
+#nw-root .nw-body blockquote small { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font: 600 13.5px/1.4 var(--f); color: #4a4044; }
+#nw-root .nw-body blockquote small + small { display: inline-block; margin-top: 8px; padding: 2px 10px; border: 0; border-radius: 999px; background: #fff3d1; color: #8a5a00; font-size: 12px; }
+@media (min-width: 769px) {
+  #nw-root .nw-col { max-width: 720px; }
+  #nw-root .nw-head { padding: 118px 0 150px; }
+  #nw-root .nw-head h1 { font-size: clamp(30px, 2.9vw, 38px); margin: 14px 0 12px; }
+  #nw-root .nw-dek { font-size: 17px; }
+  #nw-root .nw-by { margin-top: 22px; }
+  #nw-root .nw-body { font-size: 16px; line-height: 1.7; padding-top: 48px; }
+  #nw-root .nw-body p, #nw-root .nw-body ul, #nw-root .nw-body ol { margin-bottom: 18px; }
+  #nw-root .nw-body h2 { font-size: 22px; margin: 34px 0 10px; }
+  #nw-root .nw-body .nw-fr p { font-size: 15.5px; }
+  #nw-root .nw-key { font-size: 15px; }
+  #nw-root .nw-body blockquote { font-size: 18px; }
+}
+@media (max-width: 600px) {
+  #nw-root .nw-head { padding: 92px 0 96px; }
+  #nw-root .nw-head h1 { font-size: 27px; line-height: 1.15; margin: 10px 0 8px; }
+  #nw-root .nw-dek { font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #nw-root .nw-by { margin-top: 16px; gap: 10px; }
+  #nw-root .nw-av { width: 34px; height: 34px; }
+  #nw-root .nw-av img { width: 20px; }
+  #nw-root .nw-who { gap: 10px; font-size: 13px; }
+  #nw-root .nw-who small { font-size: 12px; }
+  #nw-root .nw-share { flex-wrap: nowrap; gap: 6px; }
+  #nw-root .nw-share a, #nw-root .nw-share button { height: 34px; padding: 0 12px; font-size: 12.5px; }
+  #nw-root .nw-share .nw-x { display: none; }
+  #nw-root .nw-cover { margin-top: -72px; }
+  #nw-root .nw-body { padding-top: 28px; }
+  #nw-root .nw-body blockquote { padding: 54px 20px 20px; font-size: 18px; }
+  #nw-root .nw-body blockquote::before { left: 18px; top: 10px; font-size: 56px; }
+}

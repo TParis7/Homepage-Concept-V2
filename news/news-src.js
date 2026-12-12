@@ -175,9 +175,9 @@
     root.innerHTML =
       '<header class="nw-head"><div class="nw-col"><div class="nw-crumb"><a href="' + esc(PAGE + (PREVIEW ? '?preview=1' : '')) + '" data-slug="">Pulse Network</a> / <b>' + esc(p.category) + '</b></div>' +
       '<h1>' + esc(p.title) + '</h1><p class="nw-dek">' + esc(p.description) + '</p>' +
-      '<div class="nw-by"><div class="nw-who"><span class="nw-av"><img src="' + LOGO + '" alt=""></span><span>' + esc(p.author || 'The P3 Team') + '<small>' + meta(p) + '</small></span></div>' +
-      '<div class="nw-share"><a class="nw-li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + LI + 'Share on LinkedIn</a>' +
-      '<button type="button" class="nw-copy">Copy link</button></div></div></div></header>' +
+      '<div class="nw-by"><div class="nw-who"><span class="nw-av"><img src="' + IMG + 'p3-mark.svg" alt=""></span><span>' + esc(p.author || 'The P3 Team') + '<small>' + meta(p) + '</small></span></div>' +
+      '<div class="nw-share"><a class="nw-li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + LI + 'Share<span class="nw-x">on LinkedIn</span></a>' +
+      '<button type="button" class="nw-copy">Copy<span class="nw-x">link</span></button></div></div></div></header>' +
       '<div class="nw-cover">' + (p.video ? '<video controls playsinline preload="none" poster="' + esc(IMG + (p.poster || p.cover)) + '" aria-label="' + esc(p.coverAlt || '') + '"><source src="' + esc(IMG + '../video/' + p.video) + '" type="video/mp4"></video>' : '<img src="' + esc(IMG + p.cover) + '" alt="' + esc(p.coverAlt || '') + '">') + '</div>' +
       '<article class="nw-col nw-body">' + String(p.body || '').split('{img}').join(IMG) +
       (p.faq && p.faq.length ? '<h2>Questions people ask</h2>' + p.faq.map(function (f) { return '<details class="nw-faq"><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join('') : '') +
@@ -185,7 +185,7 @@
       (related.length ? '<section class="nw-related"><h2>More from Pulse Network</h2><div class="nw-grid">' + related.map(card).join('') + '</div></section>' : '');
     var cp = root.querySelector('.nw-copy');
     cp.addEventListener('click', function () {
-      var done = function () { cp.textContent = 'Link copied'; setTimeout(function () { cp.textContent = 'Copy link'; }, 2000); };
+      var done = function () { cp.textContent = 'Link copied'; setTimeout(function () { cp.innerHTML = 'Copy<span class="nw-x">link</span>'; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(share).then(done, function () {}); else done();
     });
     var graph = [
@@ -226,7 +226,6 @@
       DATA.posts = (d.posts || []).filter(function (p) { return PREVIEW || !p.draft; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
       DATA.reads = d.reads || [];
       route(); show();
-      if (PREVIEW) { var b = document.createElement('div'); b.className = 'nw-draft'; b.textContent = 'Preview: drafts showing'; root.appendChild(b); }
     })
     .catch(function () { route(); show(); });
 

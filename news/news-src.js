@@ -176,7 +176,7 @@
       '<div class="nw-by"><div class="nw-who"><span class="nw-av"><img src="' + LOGO + '" alt=""></span><span>' + esc(p.author || 'The P3 Team') + '<small>' + meta(p) + '</small></span></div>' +
       '<div class="nw-share"><a class="nw-li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + LI + 'Share on LinkedIn</a>' +
       '<button type="button" class="nw-copy">Copy link</button></div></div></div></header>' +
-      '<div class="nw-cover"><img src="' + esc(IMG + p.cover) + '" alt="' + esc(p.coverAlt || '') + '"></div>' +
+      '<div class="nw-cover">' + (p.video ? '<video controls playsinline preload="none" poster="' + esc(IMG + (p.poster || p.cover)) + '" aria-label="' + esc(p.coverAlt || '') + '"><source src="' + esc(IMG + '../video/' + p.video) + '" type="video/mp4"></video>' : '<img src="' + esc(IMG + p.cover) + '" alt="' + esc(p.coverAlt || '') + '">') + '</div>' +
       '<article class="nw-col nw-body">' + String(p.body || '').split('{img}').join(IMG) +
       (p.faq && p.faq.length ? '<h2>Questions people ask</h2>' + p.faq.map(function (f) { return '<details class="nw-faq"><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join('') : '') +
       '</article>' +

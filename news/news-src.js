@@ -74,11 +74,8 @@
   var SITE = 'https://www.pulseofp3.org/news';
   var ORG = { '@type': 'Organization', name: 'The Pulse of Perseverance Project', alternateName: 'P3', url: 'https://www.pulseofp3.org/' };
   var LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
-  var ICON = {
-    pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
-    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg>'
-  };
+  // The same check mark the homepage feature lists use.
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   var LOGO = 'https://cdn.prod.website-files.com/69b02f65f0068e9fb16f09f7/69b02f65f0068e9fb16f0df1_P3%20Logo.svg';
   var TITLE = 'Pulse Network: News, Updates and Guides from P3';
   var DESC = 'News from P3 and the Pulse community: platform updates, partner spotlights, and mentorship and scholarship guides for students and mentors.';
@@ -123,10 +120,9 @@
       '</div><div class="nw-grid" id="nw-grid"></div></main>' +
       '<section class="nw-pitch"><div class="nw-wrap nw-pitch-in"><div class="nw-pitch-t"><span class="nw-pitch-tag">For partners</span>' +
       '<h2>Partner with P3 and we will tell your story here.</h2>' +
-      '<p>Every new partner gets a spotlight on Pulse Network.</p>' +
-      '<ul class="nw-pitch-list"><li>' + ICON.pen + '<span>Written with your team and approved by you</span></li>' +
-      '<li>' + ICON.phone + '<span>Shown to students and mentors in the Pulse app</span></li>' +
-      '<li>' + ICON.share + '<span>Your own link, ready to share on LinkedIn</span></li></ul>' +
+      '<ul class="nw-pitch-list"><li>' + CHECK + '<span><strong>Written with your team</strong> and approved by you</span></li>' +
+      '<li>' + CHECK + '<span><strong>Shown in the Pulse app</strong> to students and mentors</span></li>' +
+      '<li>' + CHECK + '<span><strong>Your own link</strong> to share on LinkedIn</span></li></ul>' +
       '<a class="nw-btn nw-btn-red" href="https://enterprise.pulseofp3.org/overview">Become a partner</a></div>' +
       '<div class="nw-stack" aria-hidden="true"><div class="nw-sc nw-sc-b"><img src="' + IMG + 'mentor.webp" alt="" loading="lazy"></div>' +
       '<div class="nw-sc nw-sc-m"><img src="' + IMG + 'students.webp" alt="" loading="lazy"></div>' +

@@ -8,7 +8,8 @@
     "Partner spotlights",
     "Guides",
     "Comparisons",
-    "Stories"
+    "Stories",
+    "Awards"
   ],
   "posts": [
     {
@@ -65,6 +66,47 @@
           "a": "Download Pulse on iOS or Android, or sign in on the web, tell it your goals and interests, and you are matched with vetted mentors in your field."
         }
       ]
+    },
+    {
+      "slug": "2026-in-review",
+      "draft": true,
+      "category": "Stories",
+      "title": "2026 in review: the year we built to launch",
+      "seoTitle": "P3 2026 in Review: Pulse Launch, Pulse on Desktop and P3 Enterprise",
+      "description": "Three launches, 1,200+ students and mentors, and a first scholar in medical school. A look back at P3's launch year.",
+      "date": "2026-12-08",
+      "minutes": 4,
+      "author": "The P3 Team",
+      "cover": "students.webp",
+      "coverAlt": "Students gathered in a school hall at a P3 event",
+      "body": "<p>2026 was our launch year. P3 grew from a mobile app into a connected platform: an app for students and mentors, a web platform for every device, and a dashboard for the schools and programs that serve them.</p><div class=\"nw-stats\"><div><b>1,200+</b><span>students and mentors registered, up from about 800 at the end of 2025</span></div><div><b>150+</b><span>approved mentors answering student questions by video</span></div><div><b>850+</b><span>scholarships, internships and jobs, each reviewed by our team</span></div><div><b>+96%</b><span>monthly sign-ups in our national campaign year</span></div><div><b>334</b><span>milestones completed by students since April</span></div><div><b>$100K</b><span>in scholarships awarded since 2018</span></div></div><h2>Three launches, one platform</h2><p><strong>Pulse on Desktop</strong> opened in August, so students and mentors can use P3 in any browser with the same account as the app.</p><p><strong>Pulse 2.0 and P3 Enterprise</strong> followed in September. Every screen of the app was rebuilt, and for the first time schools and programs can bring P3 to all of their students, with a live view of their progress.</p><p><strong>Pulse Launch</strong> became the app's name in October. Same app, same account, and a name that says what it is built to do: help students launch into college and careers.</p><h2>The year, month by month</h2><ul class=\"nw-time\"><li><span>Feb</span><div><strong>Chicago State signs on</strong><p>A spring pilot connected 19 students with 14 mentors.</p></div></li><li><span>Apr</span><div><strong>A Webby nomination</strong><p>Re:framing Mentorship, our campaign with SixDegrees.org and VERSUS, was nominated at the 30th Webby Awards.</p></div></li><li><span>Spring</span><div><strong>1,000 members and a new site</strong><p>P3 passed 1,000 registered members, relaunched pulseofp3.org and added Milestones to the app.</p></div></li><li><span>May</span><div><strong>A Telly Award</strong><p>Re:framing Mentorship won Silver at the 47th Telly Awards.</p></div></li><li><span>Aug</span><div><strong>Pulse on Desktop</strong><p>platform.pulseofp3.org brings P3 to any browser.</p></div></li><li><span>Sep</span><div><strong>Pulse 2.0 and P3 Enterprise</strong><p>The app rebuilt, and institutions can subscribe online.</p></div></li><li><span>Oct</span><div><strong>Pulse Launch</strong><p>Our app takes its new name. StandOUT Youth in Houston becomes our first partner in Texas.</p></div></li><li><span>Nov</span><div><strong>Gold Anthem Award</strong><p>The 6th Anthem Awards gave Gold to Purpose, Produced, the SixDegrees.org program behind our campaign.</p></div></li><li><span>Dec</span><div><strong>Community arrives</strong><p>Pulse 2.2.0 brings questions, reads, events and partner programs into one place.</p></div></li></ul><h2>Our scholars</h2><p>Austin Dellafosse, the first student to receive a P3 scholarship seven years ago, started medical school this fall. He is the reason we started, and the reason we keep going.</p><h2>Looking ahead to 2027</h2><p>Our focus is simple: bring Pulse Launch to more young people through the schools, cities and programs that already serve them, and show with real outcomes what happens when a student meets the right mentor.</p><div class=\"nw-cta\"><div><h3>Help a student take the next step</h3><p>Your gift keeps mentors, scholarships and career pathways free.</p></div><div class=\"nw-cta-b\"><a class=\"nw-btn nw-btn-red\" href=\"https://www.pulseofp3.org/donate\">Donate</a><a class=\"nw-btn nw-btn-ghost\" href=\"https://www.pulseofp3.org/for-mentors\">Become a mentor</a></div></div>"
+    },
+    {
+      "slug": "career-and-partner-pathways",
+      "draft": true,
+      "category": "Platform",
+      "title": "Many tracks, one way forward: career and partner pathways",
+      "seoTitle": "Career Pathways and Partner Tracks in Pulse Launch",
+      "description": "Students can now start any of 17 career tracks in Pulse Launch, and partner programs can build their own track in P3 Enterprise.",
+      "date": "2026-11-29",
+      "minutes": 2,
+      "author": "The P3 Team",
+      "cover": "pathways-cover.webp",
+      "coverAlt": "Eight coloured lines, each with a badge for its track, braid into one rope that ends in an arrow. Many tracks. One way forward.",
+      "body": "<p>Milestone tracks are live in the Pulse Launch app, on the App Store and Google Play. Students can add career tracks to their pathway, and partner programs can build their own.</p><div class=\"nw-aud\"><span>For partners</span><h2>Your program, your pathway</h2></div><div class=\"nw-fr nw-fr-n\"><div class=\"nw-fr-t\"><h3>Build your own track</h3><p>Partners build a track in P3 Enterprise with the milestones that matter to their program. There are four kinds of steps: a student check-in, a written answer, a video or a live webinar. The track sits beside the pathway each student already follows.</p></div><img src=\"{img}pathways-partners.webp\" alt=\"A partner track called Career Discovery with three milestones on it and a fourth being dropped into an open slot\" loading=\"lazy\"></div><div class=\"nw-aud\"><span>For students</span><h2>Pick a career, start the climb</h2></div><div class=\"nw-fr nw-fr-n nw-flip\"><div class=\"nw-fr-t\"><h3>17 career tracks</h3><p>From Technology and Healthcare to Skilled Trades. Open any career pathway and tap Start this pathway.</p></div><img src=\"{img}pathways-students.webp\" alt=\"The 17 career tracks as labelled pills, from Technology and Healthcare to Skilled Trades\" loading=\"lazy\"></div><div class=\"nw-fr nw-fr-n\"><div class=\"nw-fr-t\"><h3>A peak for every track</h3><p>Each track gets its own climb on Milestones, and its next step shows up on Home.</p></div><img src=\"{img}pathways-app.webp\" alt=\"The Milestones screen in the app, with coloured track lines leaving the phone\" loading=\"lazy\"></div><div class=\"nw-cta\"><div><h3>Bring a pathway to your students</h3><p>Partners build tracks in P3 Enterprise.</p></div><div class=\"nw-cta-b\"><a class=\"nw-btn nw-btn-red\" href=\"https://enterprise.pulseofp3.org/overview\">See P3 Enterprise</a><a class=\"nw-btn nw-btn-ghost\" href=\"https://www.pulseofp3.org/download\">Get the app</a></div></div>"
+    },
+    {
+      "slug": "anthem-gold-2026",
+      "draft": true,
+      "category": "Awards",
+      "title": "P3 is a 2026 Anthem Award Gold Winner",
+      "description": "Purpose, Produced, the SixDegrees.org and Advertising Week program behind our Re:framing Mentorship campaign, won Gold at the 6th Anthem Awards.",
+      "date": "2026-11-07",
+      "minutes": 2,
+      "author": "The P3 Team",
+      "cover": "anthem-gold.webp",
+      "coverAlt": "We won Gold: the Purpose, Produced cohort on stage, with the 2026 Anthem Awards Gold Winner badge",
+      "body": "<p>The Anthem Awards honor the most impactful work in social good. This year the 6th Anthem Awards gave Gold, in Campaign: Special Projects, to Purpose, Produced.</p><p>Purpose, Produced is the program from SixDegrees.org and Advertising Week that paired six grassroots nonprofits with six leading agencies to build full campaigns at no cost. P3 was one of the six. Our agency was VERSUS, and together we made Re:framing Mentorship.</p><h2>What the campaign did</h2><ul><li>Monthly sign-ups nearly doubled during the campaign year.</li><li>Silver Winner at the 47th Telly Awards.</li><li>Nominee at the 30th Webby Awards.</li><li>Gold at the 6th Anthem Awards, as part of Purpose, Produced.</li></ul><blockquote>Every one of us is an Anthem Award Gold Winner.<br><small>Stacy Huston, CEO of SixDegrees.org, to the Purpose, Produced cohort</small></blockquote><p>Thank you to Stacy Huston and the SixDegrees.org team, Advertising Week, VERSUS and the Anthem Awards. Congratulations to our fellow Purpose, Produced nonprofits and their agency partners.</p><p>See the winning entry on the <a href=\"https://www.anthemawards.com/winners/list/entry/sixdegreesorg-purpose-produced-726552/\" target=\"_blank\" rel=\"noopener\">Anthem Awards site</a>.</p><div class=\"nw-cta\"><div><h3>Get Pulse, free</h3><p>On iOS, Android and the web.</p></div><div class=\"nw-cta-b\"><a class=\"nw-btn nw-btn-red\" href=\"https://www.pulseofp3.org/download\">Download the app</a><a class=\"nw-btn nw-btn-ghost\" href=\"https://platform.pulseofp3.org/\">Open on the web</a></div></div>"
     }
   ],
   "reads": [

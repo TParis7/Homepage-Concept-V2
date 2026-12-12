@@ -149,6 +149,16 @@
 #nw-root .nw-fr img, #nw-root .nw-wide img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 48px -28px rgba(46,6,20,.45); }
 #nw-root .nw-wide { margin: 28px 0 36px; }
 #nw-root .nw-wide figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: var(--mute); }
+#nw-root .nw-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 36px; }
+#nw-root .nw-stats div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 20px; }
+#nw-root .nw-stats b { display: block; font: 700 30px/1.1 var(--d); letter-spacing: -0.02em; color: var(--crimson); margin-bottom: 6px; }
+#nw-root .nw-stats span { display: block; font-size: 14px; line-height: 1.45; color: #4a4044; }
+#nw-root .nw-body ul.nw-time { list-style: none; padding: 0; margin: 0 0 28px; }
+#nw-root .nw-time li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
+#nw-root .nw-time span { font: 700 13px/1.6 var(--f); color: var(--crimson); text-transform: uppercase; letter-spacing: .04em; }
+#nw-root .nw-time strong { font: 600 17px/1.4 var(--d); }
+#nw-root .nw-body .nw-time p { margin: 2px 0 0; font-size: 15.5px; line-height: 1.55; color: #4a4044; }
+#nw-root .nw-body blockquote small { display: block; margin-top: 10px; font: 500 14px/1.4 var(--f); color: var(--mute); }
 #nw-root .nw-cta-b { display: flex; gap: 12px; flex-wrap: wrap; }
 #nw-root .nw-btn-ghost { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); }
 #nw-root .nw-cta { margin: 40px 0; padding: 28px; border-radius: 16px; background: var(--maroon); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -199,6 +209,8 @@
   #nw-root .nw-head { padding: 100px 0 110px; }
   #nw-root .nw-cover { margin-top: -80px; padding: 0 16px; }
   #nw-root .nw-box { grid-template-columns: 1fr; justify-items: center; }
+  #nw-root .nw-stats { grid-template-columns: repeat(2, 1fr); }
+  #nw-root .nw-stats b { font-size: 26px; }
   #nw-root .nw-fr, #nw-root .nw-wide, #nw-root .nw-aud { width: 100%; left: 0; transform: none; }
   #nw-root .nw-fr, #nw-root .nw-fr.nw-fr-n { grid-template-columns: 1fr; gap: 16px; margin: 28px 0; }
   #nw-root .nw-fr.nw-flip .nw-fr-t { order: 0; }

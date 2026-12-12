@@ -45,9 +45,9 @@
   // everything until then, open inside /news as ?p=<slug>.
   var ART = '/stories/';
   var ON_ART = location.pathname.indexOf(ART) === 0;
-  function post(slug) { return DATA.posts.filter(function (x) { return x.slug === slug; })[0]; }
+  function post(slug) { return (PREVIEW ? DATA.all : DATA.posts).filter(function (p) { return p.slug === slug; })[0]; }
   function hasPage(p) { return !!(DATA.articlePages && p && !p.draft); }
-  function url(slug) { return hasPage(post(slug)) ? ART + encodeURIComponent(slug) : PAGE + '?p=' + encodeURIComponent(slug) + (PREVIEW ? '&preview=1' : ''); }
+  function url(slug) { return hasPage(post(slug)) ? ART + encodeURIComponent(slug) : PAGE + '?p=' + encodeURIComponent(slug) + (PREVIEW && post(slug) && post(slug).draft ? '&preview=1' : ''); }
   // A post with "link" (a PDF, say) has no article here: its cards open that address in a new tab.
   function lk(p) { return p.link ? 'href="' + esc(p.link) + '" target="_blank" rel="noopener"' : 'href="' + esc(url(p.slug)) + '" data-slug="' + esc(p.slug) + '"'; }
   function abs(p) { return 'https://www.pulseofp3.org' + (hasPage(p) ? ART + encodeURIComponent(p.slug) : PAGE + '?p=' + encodeURIComponent(p.slug)); }
@@ -82,7 +82,7 @@
   var TITLE = 'Pulse Network: News, Updates and Guides from P3';
   var DESC = 'News from P3 and the Pulse community: platform updates, partner spotlights, and mentorship and scholarship guides for students and mentors.';
 
-  var DATA = { posts: [], reads: [], categories: [] };
+  var DATA = { posts: [], all: [], reads: [], categories: [] };
   var state = { cat: 'All', reads: false, shown: 6 };
 
   function card(p) {
@@ -173,7 +173,7 @@
     var share = abs(p);
     var related = DATA.posts.filter(function (x) { return x !== p; }).sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); }).slice(0, 3);
     root.innerHTML =
-      '<header class="nw-head"><div class="nw-col"><div class="nw-crumb"><a href="' + esc(PAGE + (PREVIEW ? '?preview=1' : '')) + '" data-slug="">Pulse Network</a> / <b>' + esc(p.category) + '</b></div>' +
+      '<header class="nw-head"><div class="nw-col"><div class="nw-crumb"><a href="' + esc(PAGE) + '" data-slug="">Pulse Network</a> / <b>' + esc(p.category) + '</b></div>' +
       '<h1>' + esc(p.title) + '</h1><p class="nw-dek">' + esc(p.description) + '</p>' +
       '<div class="nw-by"><div class="nw-who"><span class="nw-av"><img src="' + IMG + 'p3-mark.svg" alt=""></span><span>' + esc(p.author || 'The P3 Team') + '<small>' + meta(p) + '</small></span></div>' +
       '<div class="nw-share"><a class="nw-li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + LI + 'Share<span class="nw-x">on LinkedIn</span></a>' +
@@ -223,7 +223,9 @@
       DATA.featured = d.featured;
       DATA.articlePages = !!d.articlePages;
       DATA.categories = d.categories || [];
-      DATA.posts = (d.posts || []).filter(function (p) { return PREVIEW || !p.draft; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      // Drafts never appear in any list. With ?preview=1 a draft opens only at its own ?p=<slug> address.
+      DATA.all = (d.posts || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      DATA.posts = DATA.all.filter(function (p) { return !p.draft; });
       DATA.reads = d.reads || [];
       route(); show();
     })

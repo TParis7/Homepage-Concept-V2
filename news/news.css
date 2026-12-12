@@ -39,6 +39,12 @@
 #nw-root .nw-row h3 { font-size: 17px; line-height: 1.3; margin: 6px 0 4px; }
 #nw-root .nw-row:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 #nw-root .nw-allstories { padding-top: 48px; font-size: 28px; }
+#nw-root .nw-quiet .nw-bar { padding: 28px 0; }
+#nw-root .nw-quiet .nw-grid { display: none; }
+#nw-root .nw-top.nw-solo { grid-template-columns: 1fr; }
+#nw-root .nw-solo .nw-feat { flex-direction: row; align-items: stretch; }
+#nw-root .nw-solo .nw-feat img { width: 58%; flex: none; aspect-ratio: 16/9; }
+#nw-root .nw-solo .nw-feat-t { justify-content: center; padding: 32px 36px; }
 
 /* list */
 #nw-root .nw-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 20px; padding: 20px 0 28px; flex-wrap: wrap; }
@@ -162,6 +168,9 @@
   #nw-root .nw-pitch-in { grid-template-columns: 1fr; gap: 36px; }
   #nw-root .nw-stack { max-width: 460px; width: 100%; margin: 0 auto; }
   #nw-root .nw-top { grid-template-columns: 1fr; gap: 28px; }
+  #nw-root .nw-solo .nw-feat { flex-direction: column; }
+  #nw-root .nw-solo .nw-feat img { width: 100%; }
+  #nw-root .nw-solo .nw-feat-t { padding: 24px 28px 28px; }
   #nw-root .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {

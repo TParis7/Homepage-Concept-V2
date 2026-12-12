@@ -105,7 +105,7 @@
     var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
     root.innerHTML =
       '<section class="nw-hero"><div class="nw-wrap"><h1>Pulse Network</h1>' +
-      '<div class="nw-top">' +
+      '<div class="nw-top' + (latest.length ? '' : ' nw-solo') + '">' +
       (feat ? '<a class="nw-feat" href="' + esc(url(feat.slug)) + '" data-slug="' + esc(feat.slug) + '"><img src="' + esc(IMG + feat.cover) + '" alt="' + esc(feat.coverAlt || '') + '">' +
         '<div class="nw-feat-t"><span class="nw-cat">Featured · ' + esc(feat.category) + '</span><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.description) + '</p><span class="nw-meta">' + meta(feat) + '</span></div></a>' : '') +
       (latest.length ? '<div class="nw-latest"><h2>Latest</h2>' + latest.map(function (p) {
@@ -150,10 +150,14 @@
     var top = [feat].concat(DATA.posts.filter(function (p) { return p !== feat; }).slice(0, 4));
     var list = DATA.posts.filter(function (p) { return (state.cat === 'All' ? top.indexOf(p) < 0 : p.category === state.cat); });
     var head = root.querySelector('.nw-allstories'); if (head) head.textContent = state.cat === 'All' ? 'More stories' : state.cat;
+    // While every story still fits in the top section there is nothing more to list: keep only the filters.
+    var quiet = state.cat === 'All' && !list.length && DATA.posts.length > 0;
+    root.querySelector('main.nw-wrap').classList.toggle('nw-quiet', quiet && !state.reads);
+    if (head) head.style.display = quiet ? 'none' : '';
     var more = list.length > state.shown;
     var items = list.slice(0, state.shown).map(card);
     if (state.reads && state.cat === 'All') DATA.reads.forEach(function (r, i) { items.splice(Math.min(items.length, 1 + i * 2), 0, readCard(r)); });
-    if (!items.length) items.push('<p class="nw-empty">' + (DATA.posts.length ? 'You are all caught up. New stories land here.' : 'Stories are on the way. Check back soon.') + '</p>');
+    if (!items.length && !quiet) items.push('<p class="nw-empty">' + (DATA.posts.length ? 'You are all caught up. New stories land here.' : 'Stories are on the way. Check back soon.') + '</p>');
     if (more) items.push('<div class="nw-more"><button type="button" class="nw-btn nw-btn-line">Load more stories</button></div>');
     grid.innerHTML = items.join('');
     var mb = grid.querySelector('.nw-more button');

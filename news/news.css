@@ -261,3 +261,5 @@
 #nw-root .nw-body p.nw-src { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.6; color: var(--mute); }
 #nw-root .nw-body p.nw-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 #nw-root .nw-scroll.nw-wide table { min-width: 760px; margin: 0; }
+#nw-root .nw-key.nw-hold { background: #fff7e0; border: 1.5px dashed #d9a400; }
+#nw-root blockquote small + small { color: #b26a00; font-weight: 600; }

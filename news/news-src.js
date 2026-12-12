@@ -93,6 +93,7 @@
   }
   function readCard(r) {
     return '<a class="nw-read" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+      (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<span class="nw-cat">From Reads · ' + esc(r.source) + '</span><h3>' + esc(r.title) + '</h3>' +
       '<span class="nw-out">Read on ' + esc(r.source) + ' ↗</span></a>';
   }

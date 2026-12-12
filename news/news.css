@@ -129,7 +129,7 @@
 #nw-root .nw-body li { margin-bottom: 8px; }
 #nw-root .nw-body h2 { font-size: 28px; margin: 40px 0 14px; }
 #nw-root .nw-body a { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
-#nw-root .nw-body blockquote { margin: 32px 0; padding-left: 22px; border-left: 3px solid var(--crimson); font: 600 22px/1.45 var(--d); color: var(--ink); }
+#nw-root .nw-body blockquote { margin: 32px 0; padding: 0 0 0 22px; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: left; font-style: normal; border-left: 3px solid var(--crimson); font: 600 22px/1.45 var(--d); color: var(--ink); }
 #nw-root .nw-body table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; margin: 8px 0 28px; }
 #nw-root .nw-body th, #nw-root .nw-body td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 #nw-root .nw-body thead th { font: 700 13px var(--f); background: #f2ece6; }
@@ -247,3 +247,7 @@
 #nw-root .nw-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 #nw-root .nw-photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; border: 0; box-shadow: none; }
 @media (max-width: 600px) { #nw-root .nw-photos { grid-template-columns: 1fr; } }
+
+/* Reads cards carry the source's own preview image, loaded from the source. */
+#nw-root .nw-read img { display: block; width: calc(100% + 44px); max-width: none; margin: -22px -22px 4px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 13px 13px 0 0; }
+#nw-root .nw-fr-t p + h3 { margin-top: 26px; }

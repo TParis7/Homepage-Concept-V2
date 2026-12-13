@@ -148,70 +148,82 @@
   ],
   "reads": [
     {
-      "title": "Spending in-person time with friends is the biggest predictor of whether college students flourish",
+      "id": "ci_24a69657b6a9668f",
+      "title": "A first connection can make a big difference when it comes to sticking with a career",
       "source": "The Conversation",
-      "url": "https://theconversation.com/spending-in-person-time-with-friends-is-the-biggest-predictor-of-whether-college-students-flourish-293908",
-      "image": "https://images.theconversation.com/files/767287/original/file-20261020-50-lldu8u.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=640&h=400&fit=crop"
+      "url": "https://theconversation.com/a-first-connection-can-make-a-big-difference-when-it-comes-to-sticking-with-a-career-263892",
+      "image": "reads/ci_24a69657b6a9668f.webp",
+      "minutes": 4,
+      "audience": "For mentors",
+      "topic": "Careers",
+      "published": "2026-12-10"
     },
     {
-      "title": "We need to let go of the idea that the four-year degree is the only legitimate destination after high school",
-      "source": "The Hechinger Report",
-      "url": "https://hechingerreport.org/opinion-let-go-of-the-idea-that-four-year-degree-is-the-only-legitimate-destination-after-high-school/",
-      "image": "https://i0.wp.com/hechingerreport.org/wp-content/uploads/2026/11/oped-hofmann-111726-scaled.jpg?w=640&h=400&crop=1"
-    },
-    {
+      "id": "ci_721d5215ed38b312",
       "title": "Why it’s more important than ever to jump-start entrepreneurial careers from the college classroom",
       "source": "The Conversation",
       "url": "https://theconversation.com/why-its-more-important-than-ever-to-jump-start-entrepreneurial-careers-from-the-college-classroom-292831",
-      "image": "https://images.theconversation.com/files/763435/original/file-20261001-60-o1rgw7.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=640&h=400&fit=crop"
+      "image": "reads/ci_721d5215ed38b312.webp",
+      "minutes": 7,
+      "audience": "For students",
+      "topic": "Careers",
+      "published": "2026-12-05"
     },
     {
+      "id": "ci_167772148580371f",
+      "title": "Spending in-person time with friends is the biggest predictor of whether college students flourish",
+      "source": "The Conversation",
+      "url": "https://theconversation.com/spending-in-person-time-with-friends-is-the-biggest-predictor-of-whether-college-students-flourish-293908",
+      "image": "reads/ci_167772148580371f.webp",
+      "minutes": 4,
+      "audience": "For everyone",
+      "topic": "Wellbeing",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "ci_74658f3f4f31e9d3",
+      "title": "‘The rug’s pulled out’: Costs triple for some student borrowers forced to switch loan programs",
+      "source": "The Hechinger Report",
+      "url": "https://hechingerreport.org/costs-triple-for-some-student-borrowers-forced-to-switch-loan-programs/",
+      "image": "reads/ci_74658f3f4f31e9d3.webp",
+      "minutes": 10,
+      "audience": "For everyone",
+      "topic": "Paying for college",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "ci_bba89ea928f457d7",
       "title": "Making short-term training even shorter: Ultra-quick credentials",
       "source": "The Hechinger Report",
       "url": "https://hechingerreport.org/making-short-term-training-even-shorter-ultra-quick-credentials/",
-      "image": "https://i0.wp.com/hechingerreport.org/wp-content/uploads/2026/12/HE-montana-workforce-training-feat-scaled.jpg?w=640&h=400&crop=1"
+      "image": "reads/ci_bba89ea928f457d7.webp",
+      "minutes": 10,
+      "audience": "For students",
+      "topic": "Careers",
+      "published": "2026-12-02"
     },
     {
-      "title": "Why achieving your goals can leave you feeling so empty",
+      "id": "ci_e28a0021a36d2a80",
+      "title": "An ADHD diagnosis can be a map to guide a person through challenging territory – not to avoid it altogether",
       "source": "The Conversation",
-      "url": "https://theconversation.com/why-achieving-your-goals-can-leave-you-feeling-so-empty-294825",
-      "image": "https://images.theconversation.com/files/768630/original/file-20261027-52-c3vlu7.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=640&h=400&fit=crop"
+      "url": "https://theconversation.com/an-adhd-diagnosis-can-be-a-map-to-guide-a-person-through-challenging-territory-not-to-avoid-it-altogether-293507",
+      "image": "reads/ci_e28a0021a36d2a80.webp",
+      "minutes": 7,
+      "audience": "For everyone",
+      "topic": "Wellbeing",
+      "published": "2026-12-02"
     },
     {
-      "title": "Schools teach students what to learn, but rarely teach them how to learn",
-      "source": "The Hechinger Report",
-      "url": "https://hechingerreport.org/student-voice-schools-teach-students-what-to-learn-but-rarely-teach-them-how-to-learn/",
-      "image": "https://i0.wp.com/hechingerreport.org/wp-content/uploads/2026/11/oped-ayodele-111026-scaled.jpg?w=640&h=400&crop=1"
-    },
-    {
-      "title": "AI may quickly generate ideas, but working with people leads to more creative ones",
-      "source": "The Conversation",
-      "url": "https://theconversation.com/ai-may-quickly-generate-ideas-but-working-with-people-leads-to-more-creative-ones-292417",
-      "image": "https://images.theconversation.com/files/768025/original/file-20261023-50-50iaei.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=640&h=400&fit=crop"
-    },
-    {
+      "id": "ci_fe1699e9d916ac3a",
       "title": "As some colleges strain for students, others with hot majors are bursting at the seams",
       "source": "The Hechinger Report",
       "url": "https://hechingerreport.org/as-some-colleges-strain-for-students-others-with-hot-majors-are-bursting-at-the-seams/",
-      "image": "https://i0.wp.com/hechingerreport.org/wp-content/uploads/2026/10/HE-hot-majors-4-scaled.jpg?w=640&h=400&crop=1"
-    },
-    {
-      "title": "With free-tuition promises, some colleges try to untangle confusion over what they cost",
-      "source": "The Hechinger Report",
-      "url": "https://hechingerreport.org/with-free-tuition-promises-some-colleges-try-to-untangle-confusion-over-what-they-cost/",
-      "image": "https://i0.wp.com/hechingerreport.org/wp-content/uploads/2026/10/HE-cost-confusion-1-scaled.jpg?w=640&h=400&crop=1"
-    },
-    {
-      "title": "Students creating documentaries with scientists deepens STEM belonging and public trust in science",
-      "source": "The Conversation",
-      "url": "https://theconversation.com/students-creating-documentaries-with-scientists-deepens-stem-belonging-and-public-trust-in-science-293506",
-      "image": "https://images.theconversation.com/files/769824/original/file-20261103-64-o22b4.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=640&h=400&fit=crop"
-    },
-    {
-      "title": "New Farmers of America taught Black boys to envision futures in agriculture when racism made it difficult to imagine",
-      "source": "The Conversation",
-      "url": "https://theconversation.com/new-farmers-of-america-taught-black-boys-to-envision-futures-in-agriculture-at-a-time-when-racism-made-it-difficult-to-imagine-295126",
-      "image": "https://images.theconversation.com/files/769886/original/file-20261103-78-9ht4hj.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=640&h=400&fit=crop"
+      "image": "reads/ci_fe1699e9d916ac3a.webp",
+      "minutes": 10,
+      "audience": "For students",
+      "topic": "College",
+      "published": "2026-12-02"
     }
-  ]
+  ],
+  "_reads": "The Reads published in the Pulse Community, in the same order (source: the public list at pathways.pulseofp3.org/v1/community/demo-reads, copied Dec 12 2026). Cards link to the original article; text is never copied here. image is a file in news/img/ (P3's own cover). topic is our tag."
 }

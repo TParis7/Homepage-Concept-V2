@@ -301,3 +301,5 @@
   #nw-root .nw-body blockquote { padding: 54px 20px 20px; font-size: 18px; }
   #nw-root .nw-body blockquote::before { left: 18px; top: 10px; font-size: 56px; }
 }
+#nw-root .nw-read .nw-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+#nw-root .nw-read .nw-tags i { font: 600 11.5px/1 var(--f); font-style: normal; padding: 5px 9px; border-radius: 999px; background: #f4ece6; color: #5f4a50; }

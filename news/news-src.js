@@ -92,10 +92,12 @@
       '<p>' + esc(p.description) + '</p><span class="nw-meta">' + meta(p) + '</span></a>';
   }
   function readCard(r) {
+    var img = r.image ? (/^https?:/.test(r.image) ? r.image : IMG + r.image) : '';
     return '<a class="nw-read" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
-      (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-      '<span class="nw-cat">From Reads · ' + esc(r.source) + '</span><h3>' + esc(r.title) + '</h3>' +
-      '<span class="nw-out">Read on ' + esc(r.source) + ' ↗</span></a>';
+      (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      '<span class="nw-cat">Reads · ' + esc(r.source) + '</span><h3>' + esc(r.title) + '</h3>' +
+      '<span class="nw-tags">' + [r.topic, r.audience].filter(Boolean).map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' +
+      '<span class="nw-out">' + (r.minutes ? esc(r.minutes) + ' min read · ' : '') + esc(r.source) + ' ↗</span></a>';
   }
 
   // ---------- index ----------
@@ -105,6 +107,7 @@
       mainEntity: { '@type': 'ItemList', itemListElement: posts.map(function (p, i) { return { '@type': 'ListItem', position: i + 1, url: abs(p), name: p.title }; }) } });
     var feat = posts.filter(function (p) { return p.slug === DATA.featured; })[0] || posts[0];
     var cats = ['All'].concat(DATA.categories.filter(function (c) { return posts.some(function (p) { return p.category === c; }); }));
+    if (DATA.reads.length) cats.push('Reads');
     var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
     root.innerHTML =
       '<section class="nw-hero"><div class="nw-wrap"><h1>Pulse Network</h1>' +
@@ -119,7 +122,7 @@
       '<main class="nw-wrap"><h2 class="nw-allstories">More stories</h2>' +
       '<div class="nw-bar"><div class="nw-chips" role="group" aria-label="Filter by category">' +
       cats.map(function (c) { return '<button type="button" class="nw-chip" aria-pressed="' + (c === state.cat) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
-      (DATA.reads.length ? '<label class="nw-rt"><input type="checkbox"' + (state.reads ? ' checked' : '') + '><span class="nw-sw"></span><span>Include picks from Reads</span></label>' : '') +
+      (DATA.reads.length ? '<label class="nw-rt"><input type="checkbox"' + (state.reads ? ' checked' : '') + '><span class="nw-sw"></span><span>Include Reads</span></label>' : '') +
       '</div><div class="nw-grid" id="nw-grid"></div></main>' +
       '<section class="nw-pitch"><div class="nw-wrap nw-pitch-in"><div class="nw-pitch-t"><span class="nw-pitch-tag">For partners</span>' +
       '<h2>Partner with P3 and we will tell your story here.</h2>' +
@@ -160,6 +163,7 @@
     if (head) head.style.display = quiet ? 'none' : '';
     var more = list.length > state.shown;
     var items = list.slice(0, state.shown).map(card);
+    if (state.cat === 'Reads') { items = DATA.reads.map(readCard); more = false; }
     if (state.reads && state.cat === 'All') DATA.reads.forEach(function (r, i) { items.splice(Math.min(items.length, 1 + i * 2), 0, readCard(r)); });
     if (!items.length && !quiet) items.push('<p class="nw-empty">' + (DATA.posts.length ? 'You are all caught up. New stories land here.' : 'Stories are on the way. Check back soon.') + '</p>');
     if (more) items.push('<div class="nw-more"><button type="button" class="nw-btn nw-btn-line">Load more stories</button></div>');

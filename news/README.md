@@ -7,6 +7,10 @@ Webflow page with two snippets (`webflow/`), and everything else served from thi
   and no Webflow publish. `"draft": true` hides a post unless the URL has `?preview=1`. `reads` are picks
   from in-app Reads; they link out to the original (the licences are no-derivatives, and a copy would
   compete with the original in Google).
+- The order of the stories is set in P3 Studio's News tab (studio.pulseofp3.org/studio#/news, Dec 17 2026): the page
+  reads `https://studio.pulseofp3.org/v1/news/order` (Worker p3-pathways). First = Featured, next four = the Latest
+  rail, All stories follows. With no order saved, or no answer in 1.5 s, `"featured"` and `"latest"` in `posts.json`
+  apply (`latest` = the rail's slugs; open slots fill with the newest stories).
 - `news-src.js` + `news.css` are the page. `node news/build.mjs` writes `news-combined.js`, taking the nav,
   menu, footer and their CSS verbatim from `../index.html` (the homepage source, which carries the shared
   site-chrome nav) and appending `../p3-rail.js` (rail, wide nav, seasonal strip). Re-run after any

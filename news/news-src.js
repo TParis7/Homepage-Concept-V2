@@ -229,9 +229,19 @@
   window.addEventListener('popstate', route);
 
   function show() { document.body.classList.add('nw-active'); }
-  fetch(CDN + 'posts.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
+  // The order set in P3 Studio's News tab (studio.pulseofp3.org): story slugs, first to last. The first is the
+  // Featured story, the next four the Latest rail, and All stories follows. No answer within 1.5 seconds, or no
+  // order saved yet: posts.json's own "featured" and "latest" apply. Keep in step with arrangeNews in p3-pathways.
+  var ORDER_URL = 'https://studio.pulseofp3.org/v1/news/order';
+  var studioOrder = new Promise(function (done) {
+    var t = setTimeout(function () { done(null); }, 1500);
+    fetch(ORDER_URL).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { clearTimeout(t); done(d && Array.isArray(d.order) && d.order.length ? d.order : null); })
+      .catch(function () { clearTimeout(t); done(null); });
+  });
+  Promise.all([fetch(CDN + 'posts.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' }).then(function (r) { return r.json(); }), studioOrder])
+    .then(function (both) {
+      var d = both[0], order = both[1];
       DATA.featured = d.featured;
       DATA.latest = Array.isArray(d.latest) ? d.latest : [];
       DATA.articlePages = !!d.articlePages;
@@ -239,6 +249,16 @@
       // Drafts never appear in any list. With ?preview=1 a draft opens only at its own ?p=<slug> address.
       DATA.all = (d.posts || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
       DATA.posts = DATA.all.filter(function (p) { return !p.draft; });
+      if (order) {
+        var named = order.map(function (sl) { return DATA.posts.filter(function (p) { return p.slug === sl; })[0]; }).filter(Boolean);
+        named = named.filter(function (p, i) { return named.indexOf(p) === i; });
+        if (named.length) {
+          var unplaced = DATA.posts.filter(function (p) { return named.indexOf(p) < 0; }); // published since: second, newest first
+          DATA.posts = [named[0]].concat(unplaced, named.slice(1));
+          DATA.featured = named[0].slug;
+          DATA.latest = [];
+        }
+      }
       DATA.reads = d.reads || [];
       route(); show();
     })

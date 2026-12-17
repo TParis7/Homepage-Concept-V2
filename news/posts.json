@@ -3,6 +3,8 @@
   "_articlePages": "Set articlePages to true once the Webflow 'Pulse Network Articles' template (/stories) has been published. From then on every published post opens at /stories/<slug>, and needs a published item with the same slug in that Webflow collection (see README).",
   "articlePages": false,
   "featured": "pulse-2-2-0",
+  "_latest": "The four rows beside the featured story, in this order (slugs). Open slots fill with the newest stories. Remove the list to go back to the four newest.",
+  "latest": ["opportunities-built-for-you", "1000-opportunities", "free-vs-paid-mentorship-platforms", "how-to-find-a-mentor"],
   "categories": [
     "Platform",
     "Partner spotlights",

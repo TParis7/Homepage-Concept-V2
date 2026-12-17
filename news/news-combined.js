@@ -101,6 +101,14 @@
   }
 
   // ---------- index ----------
+  // The four rows beside the featured story. posts.json "latest" (a list of slugs) picks and orders them by
+  // hand; any slot it leaves open is filled with the newest stories. Without it: the four newest.
+  function railOf(feat) {
+    var rest = DATA.posts.filter(function (p) { return p !== feat; });
+    var picked = (DATA.latest || []).map(function (s) { return rest.filter(function (p) { return p.slug === s; })[0]; }).filter(Boolean);
+    picked = picked.filter(function (p, i) { return picked.indexOf(p) === i; });
+    return picked.concat(rest.filter(function (p) { return picked.indexOf(p) < 0; })).slice(0, 4);
+  }
   function renderIndex() {
     var posts = DATA.posts;
     head(TITLE, DESC, SITE, CDN + 'og-news.jpg', { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Pulse Network', description: DESC, url: SITE, publisher: ORG,
@@ -108,7 +116,7 @@
     var feat = posts.filter(function (p) { return p.slug === DATA.featured; })[0] || posts[0];
     var cats = ['All'].concat(DATA.categories.filter(function (c) { return posts.some(function (p) { return p.category === c; }); }));
     if (DATA.reads.length) cats.push('Reads');
-    var latest = posts.filter(function (p) { return p !== feat; }).slice(0, 4);
+    var latest = railOf(feat);
     root.innerHTML =
       '<section class="nw-hero"><div class="nw-wrap"><h1>Pulse Network</h1>' +
       '<div class="nw-top' + (latest.length ? '' : ' nw-solo') + '">' +
@@ -153,7 +161,7 @@
   function fillGrid(feat) {
     var grid = document.getElementById('nw-grid');
     // All: the stories not already in the featured slot or the Latest rail. A category: everything in it.
-    var top = [feat].concat(DATA.posts.filter(function (p) { return p !== feat; }).slice(0, 4));
+    var top = [feat].concat(railOf(feat));
     // All lists every live story, the featured one and the Latest rows included.
     var list = DATA.posts.filter(function (p) { return state.cat === 'All' || p.category === state.cat; });
     var head = root.querySelector('.nw-allstories'); if (head) head.textContent = state.cat === 'All' ? 'All stories' : state.cat;
@@ -225,6 +233,7 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       DATA.featured = d.featured;
+      DATA.latest = Array.isArray(d.latest) ? d.latest : [];
       DATA.articlePages = !!d.articlePages;
       DATA.categories = d.categories || [];
       // Drafts never appear in any list. With ?preview=1 a draft opens only at its own ?p=<slug> address.

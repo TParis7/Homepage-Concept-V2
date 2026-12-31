@@ -1,0 +1,146 @@
+{
+ "mentor-welcome": {
+  "tid": "d-df781c",
+  "name": "DRAFT 2027 - Mentor - Welcome (not live)",
+  "subject": "We received your Pulse mentor application",
+  "test": {
+   "firstName": "Thomas"
+  },
+  "sha": "9bdea710e7951618",
+  "len": 3988
+ },
+ "mentor-approved": {
+  "tid": "d-87fbee",
+  "name": "DRAFT 2027 - Mentor Profile Accepted (not live)",
+  "subject": "You’re in: your Pulse mentor account is approved",
+  "test": {
+   "mentorName": "Thomas"
+  },
+  "sha": "9214a07986d40ea9",
+  "len": 11508
+ },
+ "mentor-match": {
+  "tid": "d-8f22bb",
+  "name": "DRAFT 2027 - Mentor - New Auto Matched Mentee (not live)",
+  "subject": "You have a new mentee on Pulse",
+  "test": {
+   "mentorName": "Thomas"
+  },
+  "sha": "5d43069c2dd7b8de",
+  "len": 4946
+ },
+ "mentor-questions": {
+  "tid": "d-954d62",
+  "name": "DRAFT 2027 - Mentor - Unanswered Public Questions (not live)",
+  "subject": "Students are waiting for your answer on Pulse",
+  "test": {
+   "mentorName": "Thomas"
+  },
+  "sha": "aa034a79497737a7",
+  "len": 3723
+ },
+ "mentor-video": {
+  "tid": "d-1857cb",
+  "name": "DRAFT 2027 - Mentor - Upload First Video (not live)",
+  "subject": "Add your Pulse intro video",
+  "test": {
+   "mentorName": "Thomas"
+  },
+  "sha": "e073d637ed13af5d",
+  "len": 3482
+ },
+ "mentor-profile": {
+  "tid": "d-84a40e",
+  "name": "DRAFT 2027 - Mentor - Complete Profile (not live)",
+  "subject": "Finish your Pulse profile",
+  "test": {
+   "mentorName": "Thomas"
+  },
+  "sha": "b17795050d3a6801",
+  "len": 5105
+ },
+ "mentor-private": {
+  "tid": "d-e803d8",
+  "name": "DRAFT 2027 - Mentor - New Private Question (not live)",
+  "subject": "{{#if menteeName}}{{menteeName}}{{else}}A student{{/if}} has a question for you on Pulse",
+  "test": {
+   "mentorName": "Thomas",
+   "menteeName": "Jordan"
+  },
+  "sha": "d70e581f14fe8bca",
+  "len": 4731
+ },
+ "mentor-request": {
+  "tid": "d-0ffa9c",
+  "name": "DRAFT 2027 - Mentor - new mentee (mentorship) (not live)",
+  "subject": "You have a new mentee on Pulse",
+  "test": {
+   "mentorName": "Thomas"
+  },
+  "sha": "1e5ceaa95c5eaea8",
+  "len": 3663
+ },
+ "mentee-welcome": {
+  "tid": "d-db308b",
+  "name": "DRAFT 2027 - Mentee - Welcome (not live)",
+  "subject": "Welcome to Pulse",
+  "test": {
+   "firstName": "Thomas"
+  },
+  "sha": "3542e80dc7e9892d",
+  "len": 10578
+ },
+ "mentee-paired": {
+  "tid": "d-474d87",
+  "name": "DRAFT 2027 - Mentee - New Auto Matched Mentor (not live)",
+  "subject": "You have a new mentor on Pulse",
+  "test": {
+   "menteeName": "Thomas"
+  },
+  "sha": "a13d1c37836e24e5",
+  "len": 3638
+ },
+ "mentee-accepted": {
+  "tid": "d-68a54b",
+  "name": "DRAFT 2027 - Mentee - New Mentorship Accepted (not live)",
+  "subject": "Your Pulse mentor accepted your request",
+  "test": {
+   "menteeName": "Thomas"
+  },
+  "sha": "bc7d40ab8f75db08",
+  "len": 3583
+ },
+ "mentee-answered": {
+  "tid": "d-45a093",
+  "name": "DRAFT 2027 - Unregistered Mentee - Public Question Answered (not live)",
+  "subject": "{{#if mentorName}}{{mentorName}}{{else}}A mentor{{/if}} answered your question on Pulse",
+  "test": {
+   "firstName": "Thomas",
+   "mentorName": "Maya",
+   "questionText": "How do I become a doctor?",
+   "questionAdditionalDetails": "I am a teenager in Louisiana."
+  },
+  "sha": "554d97f400f5f3c1",
+  "len": 4459
+ },
+ "mentee-waiting": {
+  "tid": "d-19bd0f",
+  "name": "DRAFT 2027 - Mentee - Follow Up on Your Question (not live)",
+  "subject": "Your Pulse question is still open",
+  "test": {
+   "menteeName": "Thomas"
+  },
+  "sha": "847cbfdf5435e40d",
+  "len": 3872
+ },
+ "mentee-opps": {
+  "tid": "d-04eb07",
+  "name": "DRAFT 2027 - Mentee - Opportunities Reminder (not live)",
+  "subject": "New opportunities on Pulse",
+  "test": {
+   "menteeName": "Thomas"
+  },
+  "sha": "e74f949c96c6724d",
+  "len": 4789
+ }
+}
